@@ -22,6 +22,9 @@ object NotificationPermissionPolicy {
     fun shouldRequestAtHome(denials: Int, systemShowsRationale: Boolean): Boolean =
         denials == 1 || systemShowsRationale
 
+    fun shouldRequestFromTip(denials: Int, systemShowsRationale: Boolean): Boolean =
+        shouldRequestAtLaunch(denials) || systemShowsRationale
+
     fun canLaunchRequest(isInFlight: Boolean, requestIsAllowed: Boolean): Boolean =
         !isInFlight && requestIsAllowed
 

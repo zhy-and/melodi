@@ -247,9 +247,9 @@ class MusicService : MediaLibraryService(),
             .setSessionActivity(
                 PendingIntent.getActivity(
                     this,
-                    0,
-                    Intent(this, AppStart::class.java),
-                    PendingIntent.FLAG_IMMUTABLE
+                    1902,
+                    AppStart.shortcut(this).putExtra(MusicPlayerAppWidgetProvider.EXTRA_OPEN_PLAYER, true),
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
             )
             .setBitmapLoader(ServiceImageLoader(this, scope))

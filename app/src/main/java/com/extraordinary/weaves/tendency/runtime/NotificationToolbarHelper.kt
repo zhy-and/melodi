@@ -8,9 +8,7 @@ import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import com.extraordinary.weaves.tendency.R
 import com.extraordinary.weaves.tendency.AppStart
-import com.extraordinary.weaves.tendency.HomeActivity
 import com.extraordinary.weaves.tendency.global.AppConfig
-import com.extraordinary.weaves.tendency.scan.ScanPage
 
 object NotificationToolbarHelper {
     const val NOTIFICATION_ID = 1901
@@ -55,15 +53,7 @@ object NotificationToolbarHelper {
         action: NotificationToolbarAction,
         code: Int,
     ): PendingIntent {
-        val target = when (action) {
-            NotificationToolbarAction.LIBRARY -> HomeActivity::class.java
-            NotificationToolbarAction.SCAN -> ScanPage::class.java
-            else -> AppStart::class.java
-        }
-        val intent = Intent(context, target).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            putExtra(EXTRA_ACTION, action.wireValue)
-        }
+        val intent = AppStart.shortcut(context).putExtra(EXTRA_ACTION, action.wireValue)
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         return PendingIntent.getActivity(context, code, intent, flags)
     }

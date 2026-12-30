@@ -2,4 +2,6 @@
 <resources>
     <string name="notif_toolbar_search">Search</string>
     <string name="notif_toolbar_ai_music">Favorites</string>
+    <string name="home_notification_tip">Get music reminders</string>
+    <string name="home_notification_enable">Enable</string>
 </resources>

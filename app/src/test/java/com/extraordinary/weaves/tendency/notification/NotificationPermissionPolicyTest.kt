@@ -18,4 +18,15 @@ class NotificationPermissionPolicyTest {
         assertEquals(NotificationPermissionPolicy.NextStep.NONE, result.nextStep)
         assertFalse(NotificationPermissionPolicy.shouldRequestAtLaunch(result.denials))
     }
+
+    @Test fun tipRequestsBeforeLimitAndUsesSettingsAfterTwoDenials() {
+        assertTrue(NotificationPermissionPolicy.shouldRequestFromTip(0, false))
+        assertTrue(NotificationPermissionPolicy.shouldRequestFromTip(1, false))
+        assertFalse(NotificationPermissionPolicy.shouldRequestFromTip(2, false))
+        assertFalse(NotificationPermissionPolicy.shouldRequestFromTip(3, false))
+    }
+
+    @Test fun tipPrefersSystemDialogWhenRationaleIsAvailable() {
+        assertTrue(NotificationPermissionPolicy.shouldRequestFromTip(2, true))
+    }
 }

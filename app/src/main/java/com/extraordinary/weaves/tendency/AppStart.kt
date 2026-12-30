@@ -1,5 +1,6 @@
 package com.extraordinary.weaves.tendency
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -33,7 +34,12 @@ class AppStart : baseActivity() {
     private val startupBackCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() = Unit
     }
-    companion object{
+    companion object {
+        fun shortcut(context: Context) = Intent(context, AppStart::class.java).apply {
+            action = "com.extraordinary.weaves.tendency.OPEN_SHORTCUT"
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+
         var ouUserIsCallBack = false
     }
     private  lateinit var modeBinding: StartModeBinding
@@ -184,9 +190,7 @@ class AppStart : baseActivity() {
     private var navigated = false
 
     private fun toHomePage() {
-        val immediate = intent.getBooleanExtra("local_push_open_player", false) ||
-            intent.getBooleanExtra("local_push_request_widget_pin", false)
-        messManager?.postDelayed({ enterHome() }, if (immediate) 0L else 10_000L)
+        messManager?.postDelayed({ enterHome() }, 10_000L)
     }
 
     // Timeout, ad dismissal and config fallback must all forward the same deep link exactly once.
@@ -200,7 +204,8 @@ class AppStart : baseActivity() {
         destroyHd()
         startActivity(PlaybackSide.home(this).apply {
             putExtra(MusicPlayerAppWidgetProvider.EXTRA_OPEN_PLAYER,
-                this@AppStart.intent.getBooleanExtra("local_push_open_player", false))
+                this@AppStart.intent.getBooleanExtra(MusicPlayerAppWidgetProvider.EXTRA_OPEN_PLAYER, false) ||
+                    this@AppStart.intent.getBooleanExtra("local_push_open_player", false))
             putExtra("local_push_request_widget_pin",
                 this@AppStart.intent.getBooleanExtra("local_push_request_widget_pin", false))
             this@AppStart.intent.getStringExtra("extra_toolbar_action")?.let { putExtra("extra_toolbar_action", it) }

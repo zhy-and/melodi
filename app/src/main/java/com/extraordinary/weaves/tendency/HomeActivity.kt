@@ -139,6 +139,8 @@ class HomeActivity : baseActivity(), MusicControl.OnConnectCompletionListener {
             intent.getStringExtra(com.extraordinary.weaves.tendency.runtime.NotificationToolbarHelper.EXTRA_ACTION),
         )) {
             com.extraordinary.weaves.tendency.runtime.NotificationToolbarAction.LIBRARY -> scrollToSection(binding.rlTrack)
+            com.extraordinary.weaves.tendency.runtime.NotificationToolbarAction.SCAN ->
+                startActivity(Intent(this, ScanPage::class.java))
             else -> Unit
         }
         intent.removeExtra(com.extraordinary.weaves.tendency.runtime.NotificationToolbarHelper.EXTRA_ACTION)

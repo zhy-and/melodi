@@ -2,6 +2,10 @@ package com.extraordinary.weaves.tendency
 
 import android.app.AlertDialog
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.net.Uri
+import android.provider.Settings
+import androidx.core.app.NotificationManagerCompat
 import android.content.pm.PackageManager
 import android.os.Build
 import android.content.Intent
@@ -92,6 +96,48 @@ open class baseActivity : AppCompatActivity() {
         return false
     }
 
+    protected fun requestNotificationPermissionFromTip() {
+        if (notificationRequestInFlight || isFinishing) return
+        if (hasNotificationPermission() || !NotificationPermissionPolicy.shouldRequestFromTip(
+                notificationDenials(), shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS),
+            )) {
+            openNotificationSettings()
+            return
+        }
+        launchHomeNotificationRequest()
+    }
+
+    private var visitingNotificationSettings = false
+
+    private val notificationSettings = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        visitingNotificationSettings = false
+        if (NotificationManagerCompat.from(this).areNotificationsEnabled()) {
+            MMKV.defaultMMKV().putInt(NOTIFICATION_DENIALS_KEY, 0)
+            MelodiRuntime.onNotificationPermissionGranted(this)
+        }
+        onNotificationPermissionRequestFinished()
+    }
+
+    private fun openNotificationSettings() {
+        if (visitingNotificationSettings) return
+        visitingNotificationSettings = true
+        val settings = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        } else {
+            Intent("android.settings.APP_NOTIFICATION_SETTINGS")
+                .putExtra("app_package", packageName)
+                .putExtra("app_uid", applicationInfo.uid)
+        }
+        try {
+            notificationSettings.launch(settings)
+        } catch (_: ActivityNotFoundException) {
+            notificationSettings.launch(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", packageName, null)))
+        }
+    }
+
     fun requestNotificationPermissionAtHome() {
         if (hasNotificationPermission() || isFinishing) return
         if (NotificationPermissionPolicy.canLaunchRequest(
@@ -100,10 +146,14 @@ open class baseActivity : AppCompatActivity() {
                     notificationDenials(), shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS),
                 ),
             )) {
-            MelodiPushAnalytics.logPermissionPath(this, "path_notif_perm_home_retry")
-            notificationRequestInFlight = true
-            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            launchHomeNotificationRequest()
         }
+    }
+
+    private fun launchHomeNotificationRequest() {
+        MelodiPushAnalytics.logPermissionPath(this, "path_notif_perm_home_retry")
+        notificationRequestInFlight = true
+        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
     protected open fun onNotificationPermissionRequestFinished() = Unit

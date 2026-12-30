@@ -2,12 +2,10 @@ package com.extraordinary.weaves.tendency.online.runtime
 
 import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import android.os.Build
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import com.extraordinary.weaves.tendency.R
-import com.extraordinary.weaves.tendency.online.second.view.MelodiSecMainPage
 import com.extraordinary.weaves.tendency.AppStart
 
 object OnlineToolbar {
@@ -50,14 +48,7 @@ object OnlineToolbar {
     }
 
     private fun pendingIntent(context: Context, action: String, code: Int): PendingIntent {
-        val target = when (action) {
-            SEARCH, FAVORITES, LIBRARY -> MelodiSecMainPage::class.java
-            else -> AppStart::class.java
-        }
-        val intent = Intent(context, target).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            putExtra(EXTRA_ACTION, action)
-        }
+        val intent = AppStart.shortcut(context).putExtra(EXTRA_ACTION, action)
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         return PendingIntent.getActivity(context, code, intent, flags)
     }

@@ -14,6 +14,7 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
@@ -181,10 +182,16 @@ class MelodiSecMainPage : MelodiBaseActivity() {
     private  var homeStyleAdapter: HomeStyleAdapter?= null
 
 
+    private fun refreshNotificationTip() {
+        binding.homeNotificationTip.isVisible = !hasNotificationPermission() ||
+            !NotificationManagerCompat.from(this).areNotificationsEnabled()
+    }
+
+    override fun onNotificationPermissionRequestFinished() = refreshNotificationTip()
+
     override fun onResume() {
         super.onResume()
-        // Home-top notification/widget tips are intentionally disabled for now.
-        requestNotificationPermissionAtHome()
+        refreshNotificationTip()
         try {
             if (secPlayConnect != null && secPlayConnect?.player?.currentMetadata != null){
                 secPlayConnect?.mediaMetadata?.let {
@@ -236,6 +243,7 @@ class MelodiSecMainPage : MelodiBaseActivity() {
         val homeViewModel = HomeViewModel(this, database)
         binding = MelodiSecMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.homeNotificationTip.setOnClickListener { requestNotificationPermissionFromTip() }
         lifecycle.addObserver(controller)
         lifecycleScope.launch {
             controller.binder.filterNotNull().collect { connectPlayer(it) }
