@@ -131,7 +131,35 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/black" />
+        <activity android:name=".online.special.SpecialAbout" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.privacy.Privacys" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.MelodiSecAlbumDetailPage" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.MelodiSecArtistDetailPage" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.ArtistMoreInfoView" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.view.favorite.MelodiSecFavPage" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.view.history.HistoryView" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.SecPlayDlView" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.MelodiSecMdDetailPage" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.MelodiReDetailPage" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.MelodiSecPyDetailView" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.search.MusicSearchActivity" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.search.MusicSearchHistoryActivity" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".online.second.SecPlayer" android:theme="@style/Theme.MelodiMusic" android:launchMode="singleTask" />
+        <activity android:name=".online.second.view.MelodiSecMainPage" android:theme="@style/Theme.MelodiMusic" android:launchMode="singleTask" />
+
+        <service
+            android:name=".online.service.MusicService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
     </application>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.GET_TASKS" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
@@ -148,7 +176,3 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
 </manifest>
-
-
-
-

@@ -1,0 +1,9 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#C909171A" />
+            <size android:width="32dp" android:height="32dp" />
+        </shape>
+    </item>
+    <item android:drawable="@mipmap/play_iv" android:gravity="center" />
+</layer-list>

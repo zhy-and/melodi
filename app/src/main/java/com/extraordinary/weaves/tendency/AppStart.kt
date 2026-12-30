@@ -50,7 +50,7 @@ class AppStart : baseActivity() {
             modeBinding = StartModeBinding.inflate(layoutInflater)
             setContentView(modeBinding.root)
             waitForNotificationPermissionResult = requestNotificationPermissionAtLaunch()
-            loadHomeConfig()
+            if (!PlaybackSide.isOnline) loadHomeConfig()
             if (MMKV.defaultMMKV().getLong("first_open",0L) == 0L){
                 MMKV.defaultMMKV().putLong("first_open",System.currentTimeMillis())
             }
@@ -172,7 +172,7 @@ class AppStart : baseActivity() {
             if (!CommonStudyUtils.weavesIsCanLoadStart()){
 //                MainHomeStudy.homeStudy.initLoadInter(this) // can't load kp to load inter
             }
-            MainHomeStudy.homeStudy.musWeavesLoadNatives()
+            if (!PlaybackSide.isOnline) MainHomeStudy.homeStudy.musWeavesLoadNatives()
         }
         toHomePage()
     }
@@ -181,29 +181,38 @@ class AppStart : baseActivity() {
     private var messManager : Handler ?= null
 
 
+    private var navigated = false
+
     private fun toHomePage() {
+        val immediate = intent.getBooleanExtra("local_push_open_player", false) ||
+            intent.getBooleanExtra("local_push_request_widget_pin", false)
+        messManager?.postDelayed({ enterHome() }, if (immediate) 0L else 10_000L)
+    }
+
+    // Timeout, ad dismissal and config fallback must all forward the same deep link exactly once.
+    internal fun enterHome() {
+        if (navigated || isFinishing || isDestroyed) return
         if (NotificationPermissionPolicy.shouldDeferHomeNavigation(waitForNotificationPermissionResult)) {
             homeNavigationPending = true
             return
         }
-        messManager?.postDelayed({
-            startActivity(Intent(this, HomeActivity::class.java).apply {
-                putExtra(MusicPlayerAppWidgetProvider.EXTRA_OPEN_PLAYER,
-                    this@AppStart.intent.getBooleanExtra("local_push_open_player", false))
-                putExtra("local_push_request_widget_pin",
-                    this@AppStart.intent.getBooleanExtra("local_push_request_widget_pin", false))
-                this@AppStart.intent.getStringExtra("extra_toolbar_action")?.let { putExtra("extra_toolbar_action", it) }
-            })
-            finish()
-        }, if (intent.getBooleanExtra("local_push_open_player", false) ||
-            intent.getBooleanExtra("local_push_request_widget_pin", false)) 0 else 10000)
+        navigated = true
+        destroyHd()
+        startActivity(PlaybackSide.home(this).apply {
+            putExtra(MusicPlayerAppWidgetProvider.EXTRA_OPEN_PLAYER,
+                this@AppStart.intent.getBooleanExtra("local_push_open_player", false))
+            putExtra("local_push_request_widget_pin",
+                this@AppStart.intent.getBooleanExtra("local_push_request_widget_pin", false))
+            this@AppStart.intent.getStringExtra("extra_toolbar_action")?.let { putExtra("extra_toolbar_action", it) }
+        })
+        finish()
     }
 
     override fun onNotificationPermissionRequestFinished() {
         waitForNotificationPermissionResult = false
         if (homeNavigationPending && !isFinishing && !isDestroyed) {
             homeNavigationPending = false
-            toHomePage()
+            enterHome()
         }
     }
 

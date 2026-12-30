@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@mipmap/home_bg"
+    android:layout_height="match_parent"
+    >
+    <include
+        android:id="@+id/titles"
+        layout="@layout/top_containers"
+        />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        app:layout_constraintTop_toBottomOf="@id/titles"
+        app:layout_constraintStart_toStartOf="parent"
+        android:id="@+id/ads"
+        android:layout_height="wrap_content">
+        <com.extraordinary.interstings.studios.goodads.CommonWeavesView
+            android:layout_marginHorizontal="13dp"
+            android:visibility="gone"
+            android:layout_marginTop="16dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:id="@+id/mob_bans"
+            android:layout_width="match_parent"
+            app:gnt_template_type="@layout/melodi_small_ban"
+            android:layout_height="wrap_content"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        app:layout_constraintBottom_toTopOf="@id/anims"
+        android:id="@+id/thums"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ads"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.zhpan.bannerview.BannerViewPager
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:id="@+id/banner_view"
+            android:layout_width="match_parent"
+            android:layout_height="246dp"
+            app:bvp_indicator_slide_mode="worm"
+            app:bvp_page_style="multi_page" />
+
+        <!-- 专辑封面转盘 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginHorizontal="57dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:id="@+id/all_img"
+            android:layout_width="0dp"
+            app:layout_constraintDimensionRatio="246:246"
+            android:layout_height="0dp"
+            android:layout_gravity="center"
+            android:scaleType="centerCrop"
+            android:background="@mipmap/pro_logo">
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <com.airbnb.lottie.LottieAnimationView
+        android:visibility="invisible"
+        android:layout_marginBottom="12dp"
+        android:id="@+id/anims"
+        app:lottie_fileName="loading.json"
+        android:layout_width="64dp"
+        app:lottie_loop="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/title"
+        android:layout_height="64dp"
+        />
+    <!-- 歌曲信息 -->
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:includeFontPadding="false"
+        android:layout_marginEnd="32dp"
+        android:ellipsize="marquee"
+        android:gravity="center"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:singleLine="true"
+        app:layout_constraintBottom_toTopOf="@id/artist"
+        android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:text="@string/app_name"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <TextView
+        android:id="@+id/artist"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginBottom="20dp"
+        android:layout_marginEnd="32dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:singleLine="true"
+        app:layout_constraintBottom_toTopOf="@id/time_container"
+        android:textColor="@color/online_secondary"
+        android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:text="@string/app_name"
+        />
+
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/time_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:paddingHorizontal="4dp"
+        app:layout_constraintBottom_toTopOf="@id/seek_bar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/position_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:text="0:00"
+            />
+
+        <TextView
+            android:id="@+id/duration_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:text="0:00"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- 进度条 -->
+    <SeekBar
+        android:layout_marginBottom="30dp"
+        android:id="@+id/seek_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:progressDrawable="@drawable/play_seekbar"
+        android:thumb="@drawable/shape_seek"
+        android:splitTrack="false"
+        android:maxHeight="13dip"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:layout_marginTop="3dp"
+        android:thumbOffset="0dp"
+        app:layout_constraintBottom_toTopOf="@id/controls_container"
+        android:minHeight="13dip"
+        app:layout_constraintEnd_toEndOf="@id/time_container"
+        app:layout_constraintStart_toStartOf="@id/time_container" />
+
+    <!-- 控制按钮 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/controls_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="30dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            app:layout_constraintHorizontal_weight="1"
+            android:src="@mipmap/ic_playmode_single_loop"
+            android:id="@+id/repeat_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            app:layout_constraintBottom_toBottomOf="@+id/play_pause_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/play_pause_button"
+            android:padding="8dp"
+            android:contentDescription="@string/online_mode"/>
+        <!--            android:contentDescription="@string/repeat"-->
+        <!--            android:src="@drawable/ic_repeat"-->
+        <!--            />-->
+
+        <ImageView
+            android:layout_marginEnd="4dp"
+            android:src="@mipmap/ic_player_prev"
+            android:id="@+id/previous_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+
+            app:layout_constraintBottom_toBottomOf="@+id/play_pause_button"
+            app:layout_constraintEnd_toStartOf="@+id/play_pause_button"
+            app:layout_constraintTop_toTopOf="@+id/play_pause_button"
+            android:padding="8dp"
+            android:contentDescription="@string/online_prev"/>
+        <!--            android:contentDescription="@string/previous"-->
+        <!--            android:src="@drawable/ic_skip_previous"-->
+        <!--            />-->
+
+        <ImageView
+            android:id="@+id/play_pause_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@mipmap/ic_player_play"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:contentDescription="@string/online_play_pause"/>
+
+
+        <ImageView
+            android:layout_marginStart="4dp"
+            android:src="@mipmap/ic_player_next"
+            android:id="@+id/next_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            app:layout_constraintBottom_toBottomOf="@+id/play_pause_button"
+            app:layout_constraintStart_toEndOf="@+id/play_pause_button"
+            app:layout_constraintTop_toTopOf="@+id/play_pause_button"
+            android:padding="8dp"
+            android:contentDescription="@string/online_next"/>
+        <!--            android:contentDescription="@string/next"-->
+        <!--            android:src="@drawable/ic_skip_next"-->
+        <!--            />-->
+
+
+
+        <ImageView
+            android:id="@+id/add_fav"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@mipmap/home_fav_un"
+            app:layout_constraintBottom_toBottomOf="@+id/play_pause_button"
+            app:layout_constraintTop_toTopOf="@+id/play_pause_button"
+            app:layout_constraintEnd_toEndOf="parent"
+
+            android:padding="8dp"
+            android:contentDescription="@string/online_favorite"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

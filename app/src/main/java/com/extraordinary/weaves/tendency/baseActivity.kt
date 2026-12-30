@@ -388,7 +388,7 @@ open class baseActivity : AppCompatActivity() {
     }
     open fun receiverMsgCallBack(message: Message) {
     }
-    fun startInterActivity(intent: Intent, pos : Long,isFinish : Boolean = true){
+    open fun startInterActivity(intent: Intent, pos : Long,isFinish : Boolean = true){
         if (!CommonStudyUtils.posIsCanShow(pos) && MainHomeStudy.homeStudy.uniqueInter == null){
             MainHomeStudy.homeStudy.createInter(pos)
             showLoadingBar()

@@ -191,7 +191,7 @@ public class CommonWeavesView extends FrameLayout {
 
         nativeAdView.setCallToActionView(callToActionView);
         nativeAdView.setHeadlineView(primaryView);
-        nativeAdView.setMediaView(mediaView);
+        if (mediaView != null) nativeAdView.setMediaView(mediaView);
         secondaryView.setVisibility(VISIBLE);
         if (adHasOnlyStore(nativeAd)) {
             nativeAdView.setStoreView(secondaryView);
@@ -207,7 +207,7 @@ public class CommonWeavesView extends FrameLayout {
         callToActionView.setText(cta);
 
         //  Set the secondary view to be the star rating if available.
-        if (starRating != null && starRating > 0) {
+        if (ratingBar != null && starRating != null && starRating > 0) {
             secondaryView.setVisibility(GONE);
             ratingBar.setVisibility(VISIBLE);
             ratingBar.setRating(starRating.floatValue());
@@ -216,7 +216,7 @@ public class CommonWeavesView extends FrameLayout {
         } else {
             secondaryView.setText(secondaryText);
             secondaryView.setVisibility(VISIBLE);
-            ratingBar.setVisibility(GONE);
+            if (ratingBar != null) ratingBar.setVisibility(GONE);
         }
 
         if (icon != null) {
@@ -278,7 +278,7 @@ public class CommonWeavesView extends FrameLayout {
         tertiaryView = (TextView) findViewById(R.id.body);
 
         ratingBar = (RatingBar) findViewById(R.id.rating_bar);
-        ratingBar.setEnabled(false);
+        if (ratingBar != null) ratingBar.setEnabled(false);
 
         callToActionView = (Button) findViewById(R.id.cta);
         iconView = (ImageView) findViewById(R.id.icon);

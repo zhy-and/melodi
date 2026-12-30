@@ -112,6 +112,16 @@ class NotificationToolbarService : Service() {
     companion object {
         private const val TAG = "MelodiToolbarService"
 
+        fun refreshIfRunning(context: Context) {
+            val manager = context.getSystemService(NotificationManager::class.java) ?: return
+            val id = NotificationToolbarHelper.NOTIFICATION_ID
+            runCatching {
+                if (manager.activeNotifications.any { it.id == id }) {
+                    manager.notify(id, NotificationToolbarHelper.build(context).build())
+                }
+            }.onFailure { Log.w(TAG, "Failed to refresh toolbar", it) }
+        }
+
         /** False means the request was safely deferred to the single recovery Job. */
         fun start(context: Context, hasBackgroundExemption: Boolean = false): Boolean {
             val app = context.applicationContext

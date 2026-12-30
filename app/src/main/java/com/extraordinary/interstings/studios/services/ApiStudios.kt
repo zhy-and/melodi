@@ -33,12 +33,13 @@ import com.extraordinary.interstings.studios.utils.musColdStart
 import com.extraordinary.interstings.studios.workmanager.CommonRequestTools
 import com.extraordinary.interstings.studios.workmanager.TransSpesInters
 import com.extraordinary.weaves.tendency.AppStart.Companion.ouUserIsCallBack
-import com.extraordinary.weaves.tendency.HomeActivity
+import com.extraordinary.weaves.tendency.AppStart
 import com.extraordinary.weaves.tendency.BuildConfig
 import com.extraordinary.weaves.tendency.R
 import com.extraordinary.weaves.tendency.application.GlobalMusApp
 import com.extraordinary.weaves.tendency.application.GlobalMusApp.Companion.referStatusCallBack
 import com.extraordinary.weaves.tendency.baseActivity
+import com.extraordinary.weaves.tendency.PlaybackSide
 import com.google.android.gms.ads.AdValue
 import com.google.android.gms.ads.ResponseInfo
 import com.google.gson.Gson
@@ -114,6 +115,7 @@ class ApiStudios {
                                         yvbgjmfbteobho.xgyvsjeazyn.vscruffsqgprwa.nyjxynieiu[0].efkqmycr != null &&
                                         yvbgjmfbteobho.xgyvsjeazyn.vscruffsqgprwa.nyjxynieiu[0].efkqmycr.szvrcilxij == 200) {
                                         if (yvbgjmfbteobho.xgyvsjeazyn.vscruffsqgprwa.nyjxynieiu[0].efkqmycr.uiiugudcealz.isNullOrEmpty()) {
+                                            if (PlaybackSide.isOnline) cleanBasicInfo()
                                             if (!flag){
                                                 musToMain(view)
                                             }
@@ -287,6 +289,45 @@ class ApiStudios {
         }
 
 
+        private val pageBInFlight = AtomicBoolean()
+
+        fun pageBEventsUpload() {
+            val prefs = MMKV.defaultMMKV()
+            if (!prefs.getBoolean("firebase_event_b", false)) {
+                com.extraordinary.weaves.tendency.online.extensions.firebaseLog("app_minty")
+                prefs.putBoolean("firebase_event_b", true)
+            }
+            if (prefs.getBoolean("page_event_b", false) || !pageBInFlight.compareAndSet(false, true)) return
+            val args = mapOf(
+                "mediaSource" to prefs.getString("af_media_source", ""),
+                "campaign" to prefs.getString("af_campaign", ""),
+                "afUser" to prefs.getString("af_status", ""),
+                "currentUserPage" to "online",
+                "googleRefer" to prefs.getString("google_refer_source", "empty")
+            )
+            val event = lauchEvents().apply {
+                put("icxpb", "10009")
+                put("bfdoc", Gson().toJson(args))
+            }
+            runCatching {
+                CommonRequestTools.get().upValues(event, value_info, object : TransSpesInters.BasicRequestListener {
+                    override fun loadFailed(message: String) {
+                        pageBInFlight.set(false)
+                    }
+
+                    override fun loadSuccessConfig(configInfo: String) {
+                        val success = runCatching {
+                            Gson().fromJson(configInfo, CommonViewModel::class.java)
+                                ?.yvbgjmfbteobho?.xgyvsjeazyn?.vscruffsqgprwa?.nyjxynieiu
+                                ?.firstOrNull()?.efkqmycr?.gcn == 200
+                        }.getOrDefault(false)
+                        if (success) prefs.putBoolean("page_event_b", true)
+                        pageBInFlight.set(false)
+                    }
+                })
+            }.onFailure { pageBInFlight.set(false) }
+        }
+
         fun lauchEventsUpload(){
             try {
                     CommonRequestTools.get().upValues(
@@ -419,8 +460,7 @@ class ApiStudios {
                     return
                 }
                 infoCtx.runOnUiThread {
-                    infoCtx.startActivity(Intent(infoCtx, HomeActivity::class.java))
-                    infoCtx.finish()
+                    (infoCtx as? AppStart)?.enterHome()
                 }
             }catch (e:Exception){
                 e.printStackTrace()
@@ -492,6 +532,7 @@ class ApiStudios {
         }
 
         private fun cleanBasicInfo() {
+            MainHomeStudy.homeStudy.clearOnlineConfig()
             MMKV.mmkvWithID("mmkv_music_app").clear()
             MMKV.defaultMMKV()
                 .putString(MUSIC_CONSTANT_APP_AD_DATA, "")

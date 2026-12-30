@@ -178,6 +178,7 @@ class HomeActivity : baseActivity(), MusicControl.OnConnectCompletionListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (forwardToOnlineHome()) return
         onBackPressedDispatcher.addCallback(this, homeBackCallback)
         ImmersionBar.with(this)
             .transparentStatusBar()
@@ -194,8 +195,8 @@ class HomeActivity : baseActivity(), MusicControl.OnConnectCompletionListener {
         loadHomeConfig()
         initPermission()
         mediaManager = GlobalMusApp.instance?.mediaManager
-        mediaManager?.connectService()
         mediaManager?.setOnCompletionListener(this)
+        mediaManager?.connectService()
 //        initPermission()
 //        timer = MusicTimer(mPanHandle)
         binding.bans.apply {
@@ -648,8 +649,19 @@ class HomeActivity : baseActivity(), MusicControl.OnConnectCompletionListener {
             EventBus.getDefault().removeAllStickyEvents()
         messages?.removeCallbacksAndMessages(null)
         }
+    // Attribution can arrive after the splash has already selected the local home.
+    private fun forwardToOnlineHome(): Boolean {
+        if (!PlaybackSide.isOnline) return false
+        if (!isFinishing) {
+            startActivity(PlaybackSide.home(this).apply { putExtras(this@HomeActivity.intent) })
+            finish()
+        }
+        return true
+    }
+
     override fun onResume() {
         super.onResume()
+        if (forwardToOnlineHome()) return
         try {
             referInfoLoads(this,true)
             initHomeBan()

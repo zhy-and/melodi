@@ -31,7 +31,7 @@ class MediaManager(internal val context: Context) : IMediaService.Stub(), AppCon
                 if (mediaService != null) {
                     //音频服务启动的标志
                     LogUtils.i("MediaManager:connected")
-                    onCompletionListener!!.onConnectCompletion(mediaService)
+                    onCompletionListener?.onConnectCompletion(mediaService)
                 }
             }
 
@@ -46,15 +46,25 @@ class MediaManager(internal val context: Context) : IMediaService.Stub(), AppCon
         onCompletionListener = l
     }
 
+    private var bound = false
+
     fun connectService() {
+        if (bound) {
+            mediaService?.let { onCompletionListener?.onConnectCompletion(it) }
+            return
+        }
         val intent = Intent(AppConfig.MEDIA_SERVICE)
         intent.setClass(context, MediaService::class.java)
-        context.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE)
+        bound = context.bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE)
     }
 
     fun disconnectService() {
+        if (!bound) return
+        stop()
         context.unbindService(serviceConnection)
-        context.stopService(Intent(AppConfig.MEDIA_SERVICE))
+        mediaService = null
+        onCompletionListener = null
+        bound = false
     }
 
     override fun play(pos: Int): Boolean {

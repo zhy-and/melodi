@@ -9,7 +9,7 @@ import android.content.Intent
 import android.os.Build
 import android.widget.RemoteViews
 import com.extraordinary.weaves.tendency.R
-import com.extraordinary.weaves.tendency.HomeActivity
+import com.extraordinary.weaves.tendency.PlaybackSide
 
 /** Mirrors EnMusic's 3x2 widget: every action opens the music player. */
 class MusicPlayerAppWidgetProvider : AppWidgetProvider() {
@@ -84,7 +84,7 @@ class MusicPlayerAppWidgetProvider : AppWidgetProvider() {
         }
 
         private fun openPlayerPendingIntent(context: Context, id: Int): PendingIntent {
-            val intent = Intent(context, HomeActivity::class.java).apply {
+            val intent = PlaybackSide.home(context).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                 putExtra(EXTRA_OPEN_PLAYER, true)
             }

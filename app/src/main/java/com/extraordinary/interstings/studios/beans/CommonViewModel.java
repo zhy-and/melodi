@@ -263,6 +263,11 @@ public class CommonViewModel implements Serializable{
                             private int lpxlfylpdvv;
                             private String owuyhb;
                             private String uewlmauz;
+                            private String adsStatus;
+
+                            public String getAdsStatus() {
+                                return adsStatus;
+                            }
                             private String xvthivk;
                             private String zawjmcv;
 
