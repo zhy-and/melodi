@@ -5,7 +5,7 @@
         android:gravity="center_vertical|fill_horizontal">
         <shape android:shape="rectangle">
             <size android:height="3dp" />
-            <solid android:color="@color/online_line" />
+            <solid android:color="@color/playbacks_line" />
             <corners android:radius="3dp" />
         </shape>
     </item>
@@ -15,7 +15,7 @@
         <scale android:scaleWidth="100%">
             <shape android:shape="rectangle">
                 <size android:height="3dp" />
-                <solid android:color="@color/online_accent" />
+                <solid android:color="@color/playbacks_accent" />
                 <corners android:bottomLeftRadius="3dp" android:topLeftRadius="3dp"  />
             </shape>
         </scale>

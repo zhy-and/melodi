@@ -84,7 +84,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 android:id="@+id/tv3"
                 app:layout_constraintStart_toStartOf="parent"
-                android:background="@drawable/online_add_queue"
+                android:background="@drawable/playbacks_add_queue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 />

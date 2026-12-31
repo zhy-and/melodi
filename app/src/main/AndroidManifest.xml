@@ -58,7 +58,8 @@
         <service
             android:name=".service.MediaService"
             android:process=":appmedia"
-            android:exported="true"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="false"
             android:label="App Media">
             <intent-filter>
                 <action android:name="com.extraordinary.weaves.tendency.ACTION_MEDIA_SERVICE" />
@@ -131,24 +132,24 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/black" />
-        <activity android:name=".online.special.SpecialAbout" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.privacy.Privacys" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.MelodiSecAlbumDetailPage" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.MelodiSecArtistDetailPage" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.ArtistMoreInfoView" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.view.favorite.MelodiSecFavPage" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.view.history.HistoryView" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.SecPlayDlView" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.MelodiSecMdDetailPage" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.MelodiReDetailPage" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.MelodiSecPyDetailView" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.search.MusicSearchActivity" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.search.MusicSearchHistoryActivity" android:theme="@style/Theme.MelodiMusic" />
-        <activity android:name=".online.second.SecPlayer" android:theme="@style/Theme.MelodiMusic" android:launchMode="singleTask" />
-        <activity android:name=".online.second.view.MelodiSecMainPage" android:theme="@style/Theme.MelodiMusic" android:launchMode="singleTask" />
+        <activity android:name=".playbacks.special.SpecialAbout" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.privacy.Privacys" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.MelodiSecAlbumDetailPage" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.MelodiSecArtistDetailPage" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.ArtistMoreInfoView" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.view.favorite.MelodiSecFavPage" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.view.history.HistoryView" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.SecPlayDlView" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.MelodiSecMdDetailPage" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.MelodiReDetailPage" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.MelodiSecPyDetailView" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.search.MusicSearchActivity" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.search.MusicSearchHistoryActivity" android:theme="@style/Theme.MelodiMusic" />
+        <activity android:name=".playbacks.second.SecPlayer" android:theme="@style/Theme.MelodiMusic" android:launchMode="singleTask" />
+        <activity android:name=".playbacks.second.view.MelodiSecMainPage" android:theme="@style/Theme.MelodiMusic" android:launchMode="singleTask" />
 
         <service
-            android:name=".online.service.MusicService"
+            android:name=".playbacks.service.MusicService"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback"
             tools:ignore="ExportedService">

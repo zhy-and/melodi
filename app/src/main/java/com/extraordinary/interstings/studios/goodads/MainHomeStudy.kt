@@ -1,8 +1,8 @@
 package com.extraordinary.interstings.studios.goodads
 import com.extraordinary.weaves.tendency.PlaybackSide
-import com.extraordinary.weaves.tendency.online.ads.OnlineAd
-import com.extraordinary.weaves.tendency.online.ads.OnlineAdConfig
-import com.extraordinary.weaves.tendency.online.base.MelodiBaseActivity
+import com.extraordinary.weaves.tendency.playbacks.ads.PlaybacksAd
+import com.extraordinary.weaves.tendency.playbacks.ads.PlaybacksAdConfig
+import com.extraordinary.weaves.tendency.playbacks.base.MelodiBaseActivity
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
@@ -135,7 +135,7 @@ class MainHomeStudy {
 
     private fun loadTopOnIfAllowed() {
         // A retry may fire after the backend has removed the last eligible position.
-        if (!PlaybackSide.isOnline || onlineTopOnAllowed()) mInterstitialAd?.load()
+        if (!PlaybackSide.isPlaybacks || playbacksTopOnAllowed()) mInterstitialAd?.load()
     }
 
     private fun requestTpInter(baseTrans: Activity?) {
@@ -179,7 +179,7 @@ class MainHomeStudy {
     }
 
     fun showTopOnInter(recAds: Long, context: Activity) {
-        if (context is MelodiBaseActivity || PlaybackSide.isOnline) return
+        if (context is MelodiBaseActivity || PlaybackSide.isPlaybacks) return
         if (CommonStudyUtils.posIsCanShow(recAds)) return
         if (checkReferNature()) {
             if (mInterstitialAd == null) requestTpInter(context)
@@ -249,7 +249,7 @@ class MainHomeStudy {
         tperklyTranslateIntersLis: TemTranslateIntersLis? = null
     ) {
         try {
-            if (PlaybackSide.isOnline && !onlineInterAllowed(interPos)) return
+            if (PlaybackSide.isPlaybacks && !playbacksInterAllowed(interPos)) return
             // 缓存拦截 插页成功回调
             if (interPoolsIsLoading()) {
                 LogUtils.e(
@@ -289,7 +289,7 @@ class MainHomeStudy {
                             ) + ""
                         )
 
-                        if (PlaybackSide.isOnline && onlineConfig.interstitial(interPos) != adId) {
+                        if (PlaybackSide.isPlaybacks && playbacksConfig.interstitial(interPos) != adId) {
                             notifyCySts(false)
                             return
                         }
@@ -323,7 +323,7 @@ class MainHomeStudy {
     fun showWeaveNatives(nativePos: Long, context: Activity): NativeAd? {
         val nativeAd: NativeAd?
         if (context.isDestroyed || context.isFinishing) return null
-        if (context is MelodiBaseActivity && onlineConfig.banner(nativePos).isEmpty()) return null
+        if (context is MelodiBaseActivity && playbacksConfig.banner(nativePos).isEmpty()) return null
         if (CommonStudyUtils.posIsCanShow(nativePos)){
             LogUtils.e("native  limit ------" + CommonStudyUtils.basicInfoLog(nativePos))
             return null
@@ -365,25 +365,25 @@ class MainHomeStudy {
     private var banWeavesIds: String? = null
 
     private var interWeavesId: String? = null
-    @Volatile private var onlineConfig = OnlineAdConfig()
+    @Volatile private var playbacksConfig = PlaybacksAdConfig()
 
-    fun clearOnlineConfig() {
-        onlineConfig = OnlineAdConfig()
+    fun clearPlaybacksConfig() {
+        playbacksConfig = PlaybacksAdConfig()
     }
 
     private fun interUnit(position: Long) =
-        if (PlaybackSide.isOnline) onlineConfig.interstitial(position) else interWeavesId.orEmpty()
+        if (PlaybackSide.isPlaybacks) playbacksConfig.interstitial(position) else interWeavesId.orEmpty()
 
     private fun bannerUnit(position: Long) =
-        if (PlaybackSide.isOnline) onlineConfig.banner(position) else banWeavesIds.orEmpty()
+        if (PlaybackSide.isPlaybacks) playbacksConfig.banner(position) else banWeavesIds.orEmpty()
 
-    private fun onlineInterAllowed(position: Long) =
-        onlineConfig.interstitial(position).isNotEmpty() && !CommonStudyUtils.posIsCanShow(position)
+    private fun playbacksInterAllowed(position: Long) =
+        playbacksConfig.interstitial(position).isNotEmpty() && !CommonStudyUtils.posIsCanShow(position)
 
-    fun shouldPreloadOnlineInter(position: Long): Boolean = onlineInterAllowed(position) &&
-        (uniqueInter?.adUnitId != onlineConfig.interstitial(position) || CommonStudyUtils.checkTimes(interWeavesTimes))
+    fun shouldPreloadPlaybacksInter(position: Long): Boolean = playbacksInterAllowed(position) &&
+        (uniqueInter?.adUnitId != playbacksConfig.interstitial(position) || CommonStudyUtils.checkTimes(interWeavesTimes))
 
-    private fun onlineTopOnAllowed() = OnlineAd.interstitialIds.any(::onlineInterAllowed)
+    private fun playbacksTopOnAllowed() = PlaybacksAd.interstitialIds.any(::playbacksInterAllowed)
 
     private fun musWeavesTimesToLoadConfig() {
         musWeavesLoadNatives()
@@ -418,8 +418,8 @@ class MainHomeStudy {
     private var weavesBanners: CachedBanner? = null
 
     fun takeCachedBannerForReturn(): NativeAd? {
-        val home = OnlineAd.HOME_BANNER.requestId
-        val unit = onlineConfig.banner(home)
+        val home = PlaybacksAd.HOME_BANNER.requestId
+        val unit = playbacksConfig.banner(home)
         if (unit.isEmpty() || weavesBanners?.unit != unit || CommonStudyUtils.posIsCanShow(home)) return null
         if (checkMusWeavesNaTimes(banWeavesTimes)) {
             weavesBanners?.ad?.destroy()
@@ -447,7 +447,7 @@ class MainHomeStudy {
 
     fun initStartAds(baseTrans: baseActivity?) {
         if (CommonStudyUtils.weavesIsCanLoadStart()) { //kp can load
-            if (PlaybackSide.isOnline && onlineTopOnAllowed()) preloadTopOnAtStartup(baseTrans)
+            if (PlaybackSide.isPlaybacks && playbacksTopOnAllowed()) preloadTopOnAtStartup(baseTrans)
             StartWeavesTools.weavesTools.configStartIds(musKpIds)
             ThreadUtils.runOnUiThread {
                 if (StartWeavesTools.weavesTools.weavesObj == null) { // null -> load
@@ -485,8 +485,8 @@ class MainHomeStudy {
 
     fun initLoadInter(base: baseActivity?) {
         base ?: return
-        if (PlaybackSide.isOnline) {
-            OnlineAd.interstitialIds.firstOrNull(::onlineInterAllowed)?.let { createInter(it) }
+        if (PlaybackSide.isPlaybacks) {
+            PlaybacksAd.interstitialIds.firstOrNull(::playbacksInterAllowed)?.let { createInter(it) }
         } else if (CommonStudyUtils.interIsCanLoad()) {
             createInter(trackListInter())
         }
@@ -505,7 +505,7 @@ class MainHomeStudy {
 
 
     fun musWeavesLoadNatives() {
-        val home = if (PlaybackSide.isOnline) OnlineAd.HOME_BANNER.requestId else homeBanner()
+        val home = if (PlaybackSide.isPlaybacks) PlaybacksAd.HOME_BANNER.requestId else homeBanner()
         if (!CommonStudyUtils.posIsCanShow(home)) {
             initLoadBanners(
                 home,
@@ -602,7 +602,7 @@ class MainHomeStudy {
         activity: baseActivity?, load: Boolean = false
     ) {
         try {
-            clearOnlineConfig()
+            clearPlaybacksConfig()
             var dataBean : List<CommonViewModel.YvbgjmfbteobhoBean.XgyvsjeazynBean.VscruffsqgprwaBean.NyjxynieiuBean.EfkqmycrBean.UiiugudcealzBean> ?= null
             var hasEnabledInterstitial = false
             if (TextUtils.isEmpty(
@@ -631,7 +631,7 @@ class MainHomeStudy {
             if (dataBean.isNullOrEmpty()) {
                 return
             }
-           val config = OnlineAdConfig()
+           val config = PlaybacksAdConfig()
            dataBean.forEach {
                config.record(it.cfzmyjoj, it.owuyhb, it.fayiiebmhdhz, it.uewlmauz, it.adsStatus)
                mmkvInit(it)
@@ -668,8 +668,8 @@ class MainHomeStudy {
                }
            }
 
-            onlineConfig = config
-            if (!PlaybackSide.isOnline && !load && hasEnabledInterstitial) {
+            playbacksConfig = config
+            if (!PlaybackSide.isPlaybacks && !load && hasEnabledInterstitial) {
                 ThreadUtils.runOnUiThread { preloadTopOnAtStartup(activity) }
             }
 
@@ -688,7 +688,7 @@ class MainHomeStudy {
             if (!CommonStudyUtils.weavesIsCanLoadStart()){
 //                initLoadInter(activity) // can't load kp to load inter
             }
-            if (!PlaybackSide.isOnline) musWeavesLoadNatives()
+            if (!PlaybackSide.isPlaybacks) musWeavesLoadNatives()
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -699,13 +699,13 @@ class MainHomeStudy {
         resultAdLoadBack: NativeWeavesListener? = null
     ) {
         if (showAdPosition == 0L) return
-        if (PlaybackSide.isOnline && (onlineConfig.banner(showAdPosition).isEmpty() ||
+        if (PlaybackSide.isPlaybacks && (playbacksConfig.banner(showAdPosition).isEmpty() ||
                 CommonStudyUtils.posIsCanShow(showAdPosition))) return
         val weavesMusicNatPools = checkNativeP(showAdPosition)
         try {
             var postion = showAdPosition
             var skipReload = false
-            var boundOnline = false
+            var boundPlaybacks = false
             var unitVoxyId = ""
             if (nativeWeavesIsLoading(weavesMusicNatPools) ){
                 return
@@ -729,7 +729,7 @@ class MainHomeStudy {
             val context = GlobalMusApp.instance ?: return
             val loader = AdLoader.Builder(context, unitVoxyId)
                 .forNativeAd { nativeAd ->
-                    if (PlaybackSide.isOnline && onlineConfig.banner(showAdPosition) != unitVoxyId) {
+                    if (PlaybackSide.isPlaybacks && playbacksConfig.banner(showAdPosition) != unitVoxyId) {
                         nativeAd.destroy()
                         notifyNative(weavesMusicNatPools, false)
                         return@forNativeAd
@@ -746,8 +746,8 @@ class MainHomeStudy {
                         // Skip replenishment only for this particular home-return impression.
                         weavesBanners?.ad?.destroy()
                         weavesBanners = CachedBanner(nativeAd, unitVoxyId) { position, returning ->
-                            boundOnline = returning || PlaybackSide.isOnline
-                            if (boundOnline) postion = position
+                            boundPlaybacks = returning || PlaybackSide.isPlaybacks
+                            if (boundPlaybacks) postion = position
                             skipReload = returning
                         }
                         banWeavesTimes = System.currentTimeMillis()
@@ -770,7 +770,7 @@ class MainHomeStudy {
                     override fun onAdClicked() {
                         //前一条广告失败时position处理
                         try {
-                            if (!boundOnline && currentPos != -1L) {
+                            if (!boundPlaybacks && currentPos != -1L) {
                                 postion = currentPos
                             }
                             if (!clicked) {
@@ -793,7 +793,7 @@ class MainHomeStudy {
 //                            MobileAds.openAdInspector(GlobalMusApp.instance!!){
 //
 //                            }
-                            if (!boundOnline && currentPos != -1L) {
+                            if (!boundPlaybacks && currentPos != -1L) {
                                 postion = currentPos
                             }
                             CommonStudyUtils.showCountAdd(postion)
@@ -833,7 +833,7 @@ class MainHomeStudy {
                     if (activity == null || activity.isFinishing || activity.isDestroyed) {
                         return
                     }
-                    if (PlaybackSide.isOnline) musWeavesLoadNatives()
+                    if (PlaybackSide.isPlaybacks) musWeavesLoadNatives()
                     (activity as? AppStart)?.enterHome()
                 }
 
@@ -867,7 +867,7 @@ class MainHomeStudy {
 
 
     fun getShowCyAds(recAds: Long, context: Activity) {
-        if ((context is MelodiBaseActivity || PlaybackSide.isOnline) && onlineConfig.interstitial(recAds).isEmpty()) return
+        if ((context is MelodiBaseActivity || PlaybackSide.isPlaybacks) && playbacksConfig.interstitial(recAds).isEmpty()) return
         if (CommonStudyUtils.posIsCanShow(recAds)) {
             LogUtils.e("inter flag limit ------" + CommonStudyUtils.basicInfoLog(recAds))
             return
@@ -921,14 +921,14 @@ class MainHomeStudy {
 
 
 
-    fun showOnlineReturn(context: Activity): Boolean {
+    fun showPlaybacksReturn(context: Activity): Boolean {
         val cached = uniqueInter ?: return false
         if (CommonStudyUtils.checkTimes(interWeavesTimes)) {
             uniqueInter = null
             return false
         }
-        val position = OnlineAd.firstAvailableReturn {
-            cached.adUnitId != onlineConfig.interstitial(it) || !onlineInterAllowed(it)
+        val position = PlaybacksAd.firstAvailableReturn {
+            cached.adUnitId != playbacksConfig.interstitial(it) || !playbacksInterAllowed(it)
         } ?: return false
         uniqueInter = null
         loadInterWeaves(cached, position.requestId)

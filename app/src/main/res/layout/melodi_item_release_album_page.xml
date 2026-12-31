@@ -34,7 +34,7 @@
 
         <ImageView
             android:visibility="gone"
-            android:background="@drawable/online_cover_play"
+            android:background="@drawable/playbacks_cover_play"
             android:id="@+id/play_icon2"
             android:layout_width="wrap_content"
             app:layout_constraintEnd_toEndOf="@id/thumbnail2"
@@ -45,7 +45,7 @@
             />
 
         <ImageView
-            android:background="@drawable/online_cover_play"
+            android:background="@drawable/playbacks_cover_play"
             android:id="@+id/play_icon"
             android:layout_marginBottom="8dp"
             android:layout_marginEnd="8dp"
@@ -79,7 +79,7 @@
 
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:textColor="@color/online_secondary"
+        android:textColor="@color/playbacks_secondary"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:textSize="12sp"

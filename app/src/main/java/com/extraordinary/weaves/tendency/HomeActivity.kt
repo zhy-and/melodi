@@ -180,7 +180,7 @@ class HomeActivity : baseActivity(), MusicControl.OnConnectCompletionListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (forwardToOnlineHome()) return
+        if (forwardToPlaybacksHome()) return
         onBackPressedDispatcher.addCallback(this, homeBackCallback)
         ImmersionBar.with(this)
             .transparentStatusBar()
@@ -652,8 +652,8 @@ class HomeActivity : baseActivity(), MusicControl.OnConnectCompletionListener {
         messages?.removeCallbacksAndMessages(null)
         }
     // Attribution can arrive after the splash has already selected the local home.
-    private fun forwardToOnlineHome(): Boolean {
-        if (!PlaybackSide.isOnline) return false
+    private fun forwardToPlaybacksHome(): Boolean {
+        if (!PlaybackSide.isPlaybacks) return false
         if (!isFinishing) {
             startActivity(PlaybackSide.home(this).apply { putExtras(this@HomeActivity.intent) })
             finish()
@@ -663,7 +663,7 @@ class HomeActivity : baseActivity(), MusicControl.OnConnectCompletionListener {
 
     override fun onResume() {
         super.onResume()
-        if (forwardToOnlineHome()) return
+        if (forwardToPlaybacksHome()) return
         try {
             referInfoLoads(this,true)
             initHomeBan()
@@ -1059,7 +1059,14 @@ class HomeActivity : baseActivity(), MusicControl.OnConnectCompletionListener {
 
     override fun onConnectCompletion(service: IMediaService?) {
         playbackServiceConnected = service != null
-        initData()
+        // Returning from the media notification must not reload the first library track.
+        when (service?.playState) {
+            AppConfig.MPS_PLAYING, AppConfig.MPS_PAUSE -> {
+                binding.tvHomeBottomMusicName.text = service.curMusic?.musicName
+                showPlay(service.playState == AppConfig.MPS_PAUSE)
+            }
+            else -> initData()
+        }
         openPlayerIfRequested()
     }
 

@@ -91,7 +91,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/no_song_queue"
-                    android:textColor="@color/online_secondary"
+                    android:textColor="@color/playbacks_secondary"
                     android:textSize="18sp"
                     />
                 <androidx.recyclerview.widget.RecyclerView

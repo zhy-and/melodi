@@ -87,4 +87,4 @@
 - **原生**。页面恢复时取缓存或请求，刷新间隔取远端配置。普通曝光后约 1.5 秒补载。播放器在插屏覆盖期间暂停绑定，恢复后再尝试，避免同步回调重复请求导致 ANR。
 - **验证边界**。对照了两端页面调用、布局和 ID 定义，并用真机读取当前配置验证映射。尚未拿到新增 ID，无法验证这 11 个位置真实投放。6 个未下发场景也需等运营确认后联调。
 
-核对文件包括 Minty 的 `posExt.kt`、`MintyBaseActivity.kt`、`MintySecMainPage.kt`、`SpeMintyTools.kt`、`ei` 与 `second` 页面，以及 Melodi 的 `native.kt`、`OnlineAd.kt`、`OnlineAdConfig.kt`、`MainHomeStudy.kt`、`MelodiBaseActivity.kt` 和 `online/second` 页面。
+核对文件包括 Minty 的 `posExt.kt`、`MintyBaseActivity.kt`、`MintySecMainPage.kt`、`SpeMintyTools.kt`、`ei` 与 `second` 页面，以及 Melodi 的 `native.kt`、`PlaybacksAd.kt`、`PlaybacksAdConfig.kt`、`MainHomeStudy.kt`、`MelodiBaseActivity.kt` 和 `playbacks/second` 页面。

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:background="@drawable/online_mini"
+    android:background="@drawable/playbacks_mini"
     android:layout_marginHorizontal="12dp"
     android:layout_marginBottom="8dp"
     android:elevation="6dp"
@@ -48,7 +48,7 @@
         android:layout_marginEnd="8dp"
         android:ellipsize="marquee"
         android:textSize="14sp"
-        android:textColor="@color/online_ink"
+        android:textColor="@color/playbacks_ink"
         android:marqueeRepeatLimit="marquee_forever"
         android:focusableInTouchMode="true"
         android:focusable="true"
@@ -72,7 +72,7 @@
         android:ellipsize="marquee"
         android:marqueeRepeatLimit="marquee_forever"
         android:singleLine="true"
-        android:textColor="@color/online_ink_secondary"
+        android:textColor="@color/playbacks_ink_secondary"
         android:textSize="12sp"
         android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
         app:layout_constraintBottom_toBottomOf="@+id/pic_card"
@@ -92,13 +92,13 @@
         app:layout_constraintEnd_toStartOf="@+id/next_button"
         app:layout_constraintTop_toTopOf="@+id/pic_card"
         android:padding="4dp"
-        android:contentDescription="@string/online_play_pause"/>
+        android:contentDescription="@string/playbacks_play_pause"/>
     <!--        android:contentDescription="@string/play_pause"-->
     <!--        android:src="@drawable/ic_play"-->
     <!--        />-->
 
     <ImageView
-        android:src="@drawable/online_next"
+        android:src="@drawable/playbacks_next"
         android:id="@+id/next_button"
         android:layout_width="48dp"
         android:layout_height="48dp"
@@ -108,7 +108,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/pic_card"
         android:padding="11dp"
-        android:contentDescription="@string/online_next"/>
+        android:contentDescription="@string/playbacks_next"/>
 
     <!--        android:contentDescription="@string/next"-->
     <!--        android:src="@drawable/ic_skip_next"/>-->

@@ -15,7 +15,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:contentDescription="@string/online_back"/>
+        android:contentDescription="@string/playbacks_back"/>
 
     <TextView
         android:id="@+id/now_playing_text"
@@ -63,7 +63,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             android:hint="@string/notif_toolbar_search"
             android:ellipsize="end"
-            android:textColorHint="@color/online_secondary"
+            android:textColorHint="@color/playbacks_secondary"
             android:imeOptions="actionSearch"
             android:inputType="text"
             android:maxLines="1"
@@ -74,7 +74,7 @@
     <ImageView
         android:visibility="gone"
         android:id="@+id/lists"
-        android:src="@drawable/online_queue"
+        android:src="@drawable/playbacks_queue"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:padding="12dp"
@@ -82,7 +82,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:contentDescription="@string/online_queue"/>
+        android:contentDescription="@string/playbacks_queue"/>
 
 
 

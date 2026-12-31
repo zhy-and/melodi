@@ -117,7 +117,7 @@
         android:textSize="14sp"
         android:singleLine="true"
         app:layout_constraintBottom_toTopOf="@id/time_container"
-        android:textColor="@color/online_secondary"
+        android:textColor="@color/playbacks_secondary"
         android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -206,7 +206,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/play_pause_button"
             android:padding="8dp"
-            android:contentDescription="@string/online_mode"/>
+            android:contentDescription="@string/playbacks_mode"/>
         <!--            android:contentDescription="@string/repeat"-->
         <!--            android:src="@drawable/ic_repeat"-->
         <!--            />-->
@@ -222,7 +222,7 @@
             app:layout_constraintEnd_toStartOf="@+id/play_pause_button"
             app:layout_constraintTop_toTopOf="@+id/play_pause_button"
             android:padding="8dp"
-            android:contentDescription="@string/online_prev"/>
+            android:contentDescription="@string/playbacks_prev"/>
         <!--            android:contentDescription="@string/previous"-->
         <!--            android:src="@drawable/ic_skip_previous"-->
         <!--            />-->
@@ -235,7 +235,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:contentDescription="@string/online_play_pause"/>
+            android:contentDescription="@string/playbacks_play_pause"/>
 
 
         <ImageView
@@ -248,7 +248,7 @@
             app:layout_constraintStart_toEndOf="@+id/play_pause_button"
             app:layout_constraintTop_toTopOf="@+id/play_pause_button"
             android:padding="8dp"
-            android:contentDescription="@string/online_next"/>
+            android:contentDescription="@string/playbacks_next"/>
         <!--            android:contentDescription="@string/next"-->
         <!--            android:src="@drawable/ic_skip_next"-->
         <!--            />-->
@@ -265,7 +265,7 @@
             app:layout_constraintEnd_toEndOf="parent"
 
             android:padding="8dp"
-            android:contentDescription="@string/online_favorite"/>
+            android:contentDescription="@string/playbacks_favorite"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

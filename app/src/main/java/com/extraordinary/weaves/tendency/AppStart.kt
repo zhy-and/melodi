@@ -56,7 +56,7 @@ class AppStart : baseActivity() {
             modeBinding = StartModeBinding.inflate(layoutInflater)
             setContentView(modeBinding.root)
             waitForNotificationPermissionResult = requestNotificationPermissionAtLaunch()
-            if (!PlaybackSide.isOnline) loadHomeConfig()
+            if (!PlaybackSide.isPlaybacks) loadHomeConfig()
             if (MMKV.defaultMMKV().getLong("first_open",0L) == 0L){
                 MMKV.defaultMMKV().putLong("first_open",System.currentTimeMillis())
             }
@@ -178,7 +178,7 @@ class AppStart : baseActivity() {
             if (!CommonStudyUtils.weavesIsCanLoadStart()){
 //                MainHomeStudy.homeStudy.initLoadInter(this) // can't load kp to load inter
             }
-            if (!PlaybackSide.isOnline) MainHomeStudy.homeStudy.musWeavesLoadNatives()
+            if (!PlaybackSide.isPlaybacks) MainHomeStudy.homeStudy.musWeavesLoadNatives()
         }
         toHomePage()
     }

@@ -65,7 +65,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     android:id="@+id/det_bg"
                     android:layout_width="0dp"
-                    android:src="@drawable/online_disc"
+                    android:src="@drawable/playbacks_disc"
                     android:layout_height="134dp"
                     app:layout_constraintDimensionRatio="1:1" />
                 <TextView
@@ -99,7 +99,7 @@
                     android:layout_marginTop="8dp" />
 
                 <TextView
-                    android:background="@drawable/online_primary"
+                    android:background="@drawable/playbacks_primary"
                     android:layout_marginStart="12dp"
                     app:layout_constraintStart_toEndOf="@id/thumbnailo"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -109,12 +109,12 @@
                     android:layout_height="42dp"
 
                     android:gravity="center"
-                    android:text="@string/online_play"
-                    android:textColor="@color/online_ink"
+                    android:text="@string/playbacks_play"
+                    android:textColor="@color/playbacks_ink"
                     android:textStyle="bold"
                     android:textSize="16sp"
                     android:foreground="?attr/selectableItemBackground"
-                    android:drawableStart="@drawable/online_play"
+                    android:drawableStart="@drawable/playbacks_play"
                     android:paddingHorizontal="16dp"/>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -142,7 +142,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     android:textSize="20sp"
                     android:id="@+id/recom"
-                    android:textColor="@color/online_accent"
+                    android:textColor="@color/playbacks_accent"
                     android:textStyle="bold"
                     android:text="@string/al_recommend"
                     android:layout_width="wrap_content"

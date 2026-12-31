@@ -1,10 +1,10 @@
 # Melodi 双面播放
 
-A 面保留原来的 `HomeActivity`、`MediaService`、AIDL 和系统 MediaPlayer，使用 `music_database`。B 面以本机 Minty 的 `dev_new_pipe_outune` 分支（97f38c7）为参考，入口是 `online.second.view.MelodiSecMainPage`，使用 Media3 ExoPlayer 和独立的 Room 数据库 `song.db`。两面不共享队列、收藏和历史。
+A 面保留原来的 `HomeActivity`、`MediaService`、AIDL 和系统 MediaPlayer，使用 `music_database`。B 面以本机 Minty 的 `dev_new_pipe_outune` 分支（97f38c7）为参考，入口是 `playbacks.second.view.MelodiSecMainPage`，使用 Media3 ExoPlayer 和独立的 Room 数据库 `song.db`。两面不共享队列、收藏和历史。
 
 ## 分流
 
-`PlaybackSide.kt` 统一处理首页选择。当前工作区的 `recordReferrer()` 含临时调试调用，收到来源回调时会先执行 `selectOnline()`。正常归因规则如下，任意一个条件成立后，MMKV 持久化 B 面选择。普通来源的后续回调不会把 B 改回 A。
+`PlaybackSide.kt` 统一处理首页选择。当前工作区的 `recordReferrer()` 含临时调试调用，收到来源回调时会先执行 `selectPlaybacks()`。正常归因规则如下，任意一个条件成立后，MMKV 持久化 B 面选择。普通来源的后续回调不会把 B 改回 A。
 
 - AppsFlyer 的 `af_status` 等于 `Non-organic`。
 - `media_source` 包含 facebook 或 google，不区分大小写。
@@ -29,11 +29,11 @@ A、B 面统一使用 `GlobalMusApp` 的后台回调。每个主进程只处理�
 
 ## B 面常驻栏
 
-`NotificationToolbarHelper` 按选面状态创建常驻工具栏。B 面的 `OnlineToolbar` 沿用 A 面的深色卡片和三色按钮，入口依次为搜索、曲库和收藏。三星 Android 14 及以上继续显示系统操作按钮。播放中的 Media3 媒体通知独立于常驻工具栏。
+`NotificationToolbarHelper` 按选面状态创建常驻工具栏。B 面的 `PlaybacksToolbar` 沿用 A 面的深色卡片和三色按钮，入口依次为搜索、曲库和收藏。三星 Android 14 及以上继续显示系统操作按钮。播放中的 Media3 媒体通知独立于常驻工具栏。
 
 ## 广告和统计
 
-[B 面广告位表](../app/src/main/java/com/extraordinary/weaves/tendency/online/ads/OnlineAd.kt) 集中管理 30 个场景。下表每行的横幅和进入插屏独立配置。首页进入使用 TopOn，其余 12 个页面使用普通插屏。位置参照 Minty 的 `97f38c7`，未使用它的广告 ID。
+[B 面广告位表](../app/src/main/java/com/extraordinary/weaves/tendency/playbacks/ads/PlaybacksAd.kt) 集中管理 30 个场景。下表每行的横幅和进入插屏独立配置。首页进入使用 TopOn，其余 12 个页面使用普通插屏。位置参照 Minty 的 `97f38c7`，未使用它的广告 ID。
 
 | B 面页面 | 横幅 | 进入插屏 | 暂用的 Melodi 配置 |
 | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ A、B 面统一使用 `GlobalMusApp` 的后台回调。每个主进程只处理�
 
 首页返回时按顺序检查四组，使用首个符合限额且广告单元匹配的缓存插屏。无可用插屏时尝试首页缓存横幅，该次曝光后跳过补载。两者均不可用时显示原退出挽留弹窗。A 面的 `backTopOnInter()` 仍用于 A 面。
 
-收到新场景 ID 后，把 `OnlineAd.kt` 中对应枚举项的第一个参数换成新 Long 值，并由服务端下发对应的开关、限额和广告单元。共享同一场景 ID 时也共享频控。冷、热启动广告继续使用原配置。联调时核对首页预载、各页展示、返回顺序和曝光归属，尤其检查搜索历史与结果、新发行与专辑是否按新 ID 分开计数。
+收到新场景 ID 后，把 `PlaybacksAd.kt` 中对应枚举项的第一个参数换成新 Long 值，并由服务端下发对应的开关、限额和广告单元。共享同一场景 ID 时也共享频控。冷、热启动广告继续使用原配置。联调时核对首页预载、各页展示、返回顺序和曝光归属，尤其检查搜索历史与结果、新发行与专辑是否按新 ID 分开计数。
 
 B 面首次进入事件沿用 10009 和 Firebase 事件名 `app_minty`，通过 Melodi 的统计服务上报。服务端字段映射和广告展示需要联调确认。
 

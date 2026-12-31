@@ -76,7 +76,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         android:layout_height="wrap_content"
                         android:text="@string/search_hint"
-                        android:textColor="@color/online_secondary"
+                        android:textColor="@color/playbacks_secondary"
                         android:textSize="16sp"
                         />
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -104,13 +104,13 @@
                         android:id="@+id/about_btn"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:src="@drawable/online_info"
+                        android:src="@drawable/playbacks_info"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         android:padding="12dp"
                         android:layout_marginStart="4dp"
-                        android:contentDescription="@string/online_about"/>
+                        android:contentDescription="@string/playbacks_about"/>
                     <!---->
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:visibility="invisible"
@@ -147,7 +147,7 @@
                             app:layout_constraintEnd_toEndOf="parent"
                             android:layout_height="wrap_content"
                             android:text="@string/notif_toolbar_search"
-                            android:textColor="@color/online_secondary"
+                            android:textColor="@color/playbacks_secondary"
                             android:textSize="16sp"
                             />
                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -159,12 +159,12 @@
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:layout_marginEnd="4dp"
-                        android:src="@drawable/online_queue"
+                        android:src="@drawable/playbacks_queue"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         android:padding="12dp"
-                        android:contentDescription="@string/online_queue"/>
+                        android:contentDescription="@string/playbacks_queue"/>
                     <!---->
                     <!---->
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -206,7 +206,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:text="@string/home_notification_enable"
-                android:textColor="@color/online_accent"
+                android:textColor="@color/playbacks_accent"
                 android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -264,8 +264,8 @@
                     app:layout_constraintTop_toTopOf="parent"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
-                    android:text="@string/online_history"
-                    android:drawableStart="@drawable/online_history"
+                    android:text="@string/playbacks_history"
+                    android:drawableStart="@drawable/playbacks_history"
                     android:gravity="center"
                     android:paddingHorizontal="14dp"
                     android:textSize="14sp"
@@ -379,7 +379,7 @@
                     android:src="@mipmap/home_more"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:contentDescription="@string/online_show_all"/>
+                    android:contentDescription="@string/playbacks_show_all"/>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -429,7 +429,7 @@
                 android:layout_height="wrap_content">
                 <ImageView
                     android:id="@+id/em_iv"
-                    android:src="@drawable/online_offline"
+                    android:src="@drawable/playbacks_offline"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
 
@@ -441,8 +441,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
 
-                    android:text="@string/online_offline"
-                    android:textColor="@color/online_secondary"
+                    android:text="@string/playbacks_offline"
+                    android:textColor="@color/playbacks_secondary"
                     android:textSize="14sp"
                     />
 
@@ -451,10 +451,10 @@
                     android:id="@+id/emo_scan"
                     android:layout_width="220dp"
                     android:layout_height="48dp"
-                    android:background="@drawable/online_primary"
+                    android:background="@drawable/playbacks_primary"
                     android:gravity="center"
-                    android:text="@string/online_refresh"
-                    android:textColor="@color/online_ink"
+                    android:text="@string/playbacks_refresh"
+                    android:textColor="@color/playbacks_ink"
                     android:textStyle="bold"
                     android:textSize="16sp"
                     android:foreground="?attr/selectableItemBackground"

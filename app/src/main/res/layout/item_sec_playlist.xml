@@ -43,7 +43,7 @@
         android:layout_marginEnd="10dp"
 
         android:textSize="12sp"
-        android:textColor="@color/online_secondary"
+        android:textColor="@color/playbacks_secondary"
         android:id="@+id/title2"
         android:layout_width="0dp"
         android:layout_marginTop="4dp"
@@ -68,7 +68,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:contentDescription="@string/online_more"/>
+        android:contentDescription="@string/playbacks_more"/>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

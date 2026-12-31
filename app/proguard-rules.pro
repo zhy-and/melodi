@@ -374,8 +374,8 @@
 -keep public class io.bidmachine.** { *; }
 -keep public interface io.bidmachine.** { *; }
 
-# Online playback, persistent queue metadata, and WebView callbacks.
--keep class com.extraordinary.weaves.tendency.online.bean.** { *; }
+# Playback models, persistent queue metadata, and WebView callbacks.
+-keep class com.extraordinary.weaves.tendency.playbacks.bean.** { *; }
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }

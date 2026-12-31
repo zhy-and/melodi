@@ -28,7 +28,7 @@
             android:textSize="20sp"
             />
         <RatingBar
-            android:progressTint="@color/online_accent"
+            android:progressTint="@color/playbacks_accent"
             android:id="@+id/rating_bar"
             app:layout_constraintTop_toBottomOf="@id/titles"
             app:layout_constraintStart_toStartOf="parent"

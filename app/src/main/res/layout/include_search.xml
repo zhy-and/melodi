@@ -27,7 +27,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:contentDescription="@string/online_back"/>
+            android:contentDescription="@string/playbacks_back"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             app:layout_constraintTop_toTopOf="parent"
@@ -66,7 +66,7 @@
                 android:layout_marginEnd="8dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:hint="Search for a song or artist"
-                android:textColorHint="@color/online_secondary"
+                android:textColorHint="@color/playbacks_secondary"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:maxLines="1"

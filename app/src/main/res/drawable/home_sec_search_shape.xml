@@ -1,5 +1,5 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <solid android:color="#C014292F" />
-    <stroke android:width="1dp" android:color="@color/online_line" />
+    <stroke android:width="1dp" android:color="@color/playbacks_line" />
     <corners android:radius="28dp" />
 </shape>

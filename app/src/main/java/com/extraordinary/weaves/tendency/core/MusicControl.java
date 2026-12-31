@@ -51,9 +51,14 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
     private int mCurPlayIndex;
     private int mPlayState;
     private int mPendingProgress;
-    private final int mCurMusicId;
     private Music mCurMusic;
     private boolean mPlaying;
+    private volatile Runnable playbackChanged;
+
+    public void setPlaybackChangedListener(Runnable listener) {
+        playbackChanged = listener;
+    }
+
     private final AudioManager mAudioManager;
     private final OrmDao<Music> mDao;
     private final PreferencesManager mPrefsManager;
@@ -65,7 +70,6 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
         this.mPlayMode = MPM_LIST_LOOP_PLAY;    //默认列表循环
         this.mPlayState = MPS_NO_FILE;  //默认没有音频文件播放
         this.mCurPlayIndex = -1;
-        this.mCurMusicId = -1;
         this.mPlaylist = new ArrayList<>();
         this.mDao = DaoFactory.INSTANCE.getDao(Music.class);
         this.mMediaPlayer = new MediaPlayer();
@@ -204,6 +208,7 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
      * @return
      */
     public void setCurMusic(Music music) {
+        if (mCurPlayIndex < 0 || mCurPlayIndex >= mPlaylist.size()) return;
         this.mPlaylist.set(mCurPlayIndex, music);
         this.mCurMusic = music;
     }
@@ -215,16 +220,7 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
      * @return
      */
     public boolean prepare(int pos) {
-        try {
-
-        }catch (Exception e){
-            e.printStackTrace();
-        }
         LiveEventBus.get(REFRESH_MUSIC_LOADING,Boolean.class).post(true);
-
-        mCurPlayIndex = pos;
-        mPendingProgress = 0;
-
         if (pos < 0 || pos >= mPlaylist.size()) {
             ToastUtils.showShort(mContext, "无法播放此音乐");
             return false;
@@ -234,6 +230,8 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
         if (music == null) {
             return false;
         }
+        mCurPlayIndex = pos;
+        mPendingProgress = 0;
         if (mPrefsManager.getBassBoost()) {
             setBassBoost(1000);
         } else {
@@ -255,8 +253,8 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
 
                         try {
                             LiveEventBus.get(AppEvent.REFRESH_MUSIC_LOADING,Boolean.class).post(true);
-                            mMediaPlayer.stop();
-                            mMediaPlayer.reset();
+                            resetPlayer();
+                            mPlayState = MPS_PREPARE;
                             mMediaPlayer.setDataSource(path);
 
                             if (path.startsWith("http")) {
@@ -270,7 +268,7 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
                                         mPlayState = MPS_PLAYING;
                                         isFirst[0] = true;
                                         LogUtils.e("durs","---"+mp.getDuration());
-                                        Music currentMusic = mPlaylist.get(pos);
+                                        Music currentMusic = music;
                                         if (currentMusic != null && !TextUtils.isEmpty(currentMusic.data)) {
                                             // 获取 duration
                                             int duration = mp.getDuration(); // 毫秒
@@ -318,14 +316,17 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
 
 
                             mMediaPlayer.setOnErrorListener((mp, what, extra) -> {
+                                if (mPlayState == MPS_INVALID || mPlayState == MPS_NO_FILE) return true;
                                 Log.e("MusicControl", "播放失败：" + what + " extra=" + extra);
-//                                mMediaPlayer.reset();
                                 mPlayState = MPS_INVALID;
-//                                mMediaPlayer.reset();
+                                sendMusicPlayBroadcast();
                                 return true;
                             });
                         } catch (Exception e) {
-                           e.printStackTrace();
+                           Log.e("MusicControl", "Cannot prepare track", e);
+                           mPlayState = MPS_INVALID;
+                           sendMusicPlayBroadcast();
+                           return false;
                         }
 
 //                    }
@@ -335,6 +336,7 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
 
             } catch (Exception e) {
                 mPlayState = MPS_INVALID;
+                sendMusicPlayBroadcast();
                 return false;
             }
         } else {
@@ -352,30 +354,8 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
      */
 
     public boolean playById(int id) {
-        if (requestFocus()) {
-            mCurMusic = mPlaylist.get(mCurPlayIndex);
-            int position = seekPosById(mPlaylist, id);
-            mCurPlayIndex = position;
-            if (mCurMusicId == id) {
-                if (!mMediaPlayer.isPlaying()) {
-                        mMediaPlayer.start();
-                        mPlayState = MPS_PLAYING;
-                        sendMusicPlayBroadcast();
-                        mCurMusic = mPlaylist.get(mCurPlayIndex);
-                        saveLatest(mCurMusic);
-
-                } else {
-                    pause();
-                }
-                return true;
-            }
-            if (!prepare(position)) {
-                return false;
-            }
-            return replay();
-        } else {
-            return false;
-        }
+        int position = seekPosById(mPlaylist, id);
+        return position >= 0 && requestFocus() && prepare(position) && replay();
     }
 
     /**
@@ -398,7 +378,7 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
 //                mPlaylist.add(mCurPlayIndex, music);    //插入到当前播放位置
 //                mCurMusic = music;
 //                mMediaPlayer.startProxy();
-                mMediaPlayer.reset();
+                resetPlayer();
 //                mMediaPlayer.setDataSource(localProxyUrl);
                 mMediaPlayer.prepareAsync();
                 mMediaPlayer.start();
@@ -418,8 +398,7 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
     public void play(String path) {
         if (requestFocus()) {
             try {
-                mMediaPlayer.stop();
-                mMediaPlayer.reset();
+                resetPlayer();
                 mMediaPlayer.setDataSource(path);
                 mMediaPlayer.prepare();
                 mMediaPlayer.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
@@ -435,13 +414,24 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
         }
     }
 
+    private void resetPlayer() {
+        // MediaPlayer.reset() retains listeners from the previous source.
+        mMediaPlayer.setOnPreparedListener(null);
+        mMediaPlayer.setOnBufferingUpdateListener(null);
+        mMediaPlayer.setOnErrorListener(null);
+        mMediaPlayer.reset();
+    }
+
     /**
      * 停止播放歌曲。
      */
     public void stop() {
-        if (mMediaPlayer.isPlaying()) {
-            mMediaPlayer.stop();
-        }
+        mPlayState = MPS_NO_FILE;
+        resetPlayer();
+        mAudioManager.abandonAudioFocus(audioFocusListener);
+        mCurPlayIndex = -1;
+        mCurMusic = null;
+        sendMusicPlayBroadcast();
     }
 
     AudioManager.OnAudioFocusChangeListener audioFocusListener = new AudioManager.OnAudioFocusChangeListener() {
@@ -484,8 +474,9 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
      * @return
      */
     public boolean play(int pos) {
+        if (pos < 0 || pos >= mPlaylist.size()) return false;
         if (requestFocus()) {
-            if (mCurPlayIndex == pos) {
+            if (mCurPlayIndex == pos && mPlayState != MPS_INVALID) {
                 if (!mMediaPlayer.isPlaying()) {
                     mMediaPlayer.start();
                     mPlayState = MPS_PLAYING;
@@ -598,8 +589,7 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
      * 清空播放列表。
      */
     public void clear() {
-        mMediaPlayer.stop();
-        mMediaPlayer.reset();
+        stop();
     }
 
     /**
@@ -640,7 +630,7 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
      * @return
      */
     public boolean pause() {
-        if (mPlayState != MPS_PLAYING) {
+        if (mPlayState != MPS_PLAYING || mCurPlayIndex < 0 || mCurPlayIndex >= mPlaylist.size()) {
             return false;
         }
         mMediaPlayer.pause();
@@ -760,10 +750,9 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
     public void refreshPlaylist(List<Music> playlist) {
         mPlaylist.clear();
         mPlaylist.addAll(playlist);
-        if (mPlaylist.size() == 0) {
-            mPlayState = MPS_NO_FILE;
-            mCurPlayIndex = -1;
-            return;
+        if (mCurMusic != null) {
+            mCurPlayIndex = seekPosById(mPlaylist, mCurMusic.songId);
+            if (mCurPlayIndex < 0) stop();
         }
     }
 
@@ -821,6 +810,7 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
                     if (mPlayState == MPS_PAUSE ){
                         mMediaPlayer.start();
                     }else {
+                        mMediaPlayer.setOnPreparedListener(null);
                         mMediaPlayer.reset();
                         mMediaPlayer.setDataSource(mPlaylist.get(mCurPlayIndex).data);
                         mMediaPlayer.prepareAsync(); // 仅在 IDLE 状态调用
@@ -837,7 +827,10 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
                     mMediaPlayer.start();
                 }
             }catch (Exception e){
-                e.printStackTrace();
+                Log.e("MusicControl", "Cannot start track", e);
+                mPlayState = MPS_INVALID;
+                sendMusicPlayBroadcast();
+                return false;
             }
 
             mPlayState = MPS_PLAYING;
@@ -855,6 +848,8 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
      */
     private void sendMusicPlayBroadcast() {
         setPlaying(mPlayState);
+        Runnable listener = playbackChanged;
+        if (listener != null) listener.run();
         Intent intent = new Intent(ACTION_PLAY);
         intent.putExtra("play_state", mPlayState);
         mContext.sendBroadcast(intent);
@@ -868,10 +863,13 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
         }
         long duration = 0L;
         long position = 0L;
-        try {
-            duration = Math.max(0, mMediaPlayer.getDuration());
-            position = Math.max(0, mMediaPlayer.getCurrentPosition());
-        } catch (IllegalStateException ignored) { }
+        // getDuration() in Idle/Error posts another asynchronous error to our listener.
+        if (mPlayState == MPS_PLAYING || mPlayState == MPS_PAUSE) {
+            try {
+                duration = Math.max(0, mMediaPlayer.getDuration());
+                position = Math.max(0, mMediaPlayer.getCurrentPosition());
+            } catch (IllegalStateException ignored) { }
+        }
         mContext.sendBroadcast(new Intent().setClassName(mContext,
                         "com.extraordinary.weaves.tendency.notification.localpush.PlaybackBridgeReceiver")
                 .putExtra("playback_has_song", song != null)
@@ -905,7 +903,6 @@ public class MusicControl implements MediaPlayer.OnCompletionListener, AppConfig
      * 退出媒体播放。
      */
     public void exit() {
-        mMediaPlayer.stop();
         mMediaPlayer.release();
         mCurPlayIndex = -1;
         mPlaylist.clear();

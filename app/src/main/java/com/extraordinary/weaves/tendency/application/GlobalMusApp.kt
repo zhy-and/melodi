@@ -2,8 +2,8 @@ package com.extraordinary.weaves.tendency.application
 
 import android.app.Activity
 import com.extraordinary.weaves.tendency.PlaybackSide
-import com.extraordinary.weaves.tendency.online.OnlinePlayback
-import com.extraordinary.weaves.tendency.online.newOnlineImageLoader
+import com.extraordinary.weaves.tendency.playbacks.Playbacks
+import com.extraordinary.weaves.tendency.playbacks.newPlaybacksImageLoader
 import android.text.TextUtils
 import com.android.installreferrer.api.InstallReferrerClient
 import com.android.installreferrer.api.InstallReferrerStateListener
@@ -57,7 +57,7 @@ internal fun shouldRunFullAppInitialization(processName: String, packageName: St
  */
 @dagger.hilt.android.HiltAndroidApp
 class GlobalMusApp : BaseApplication(), AppConfig, coil.ImageLoaderFactory {
-    override fun newImageLoader() = newOnlineImageLoader()
+    override fun newImageLoader() = newPlaybacksImageLoader()
 
 
     private var referrerClient: InstallReferrerClient? = null
@@ -186,7 +186,7 @@ class GlobalMusApp : BaseApplication(), AppConfig, coil.ImageLoaderFactory {
         weaveLauStatus = true
         MMKV.initialize(this)
         PlaybackSide.recordReferrer(MMKV.defaultMMKV().getString(MUSIC_CONSTANT_APP_REFER_INFO, "").orEmpty())
-        if (PlaybackSide.isOnline) OnlinePlayback.start(this)
+        if (PlaybackSide.isPlaybacks) Playbacks.start(this)
         initAF()
         AdExAnalytics.prefetchDeviceInfo(this)
         UserSegmentHelper.startGate(this)

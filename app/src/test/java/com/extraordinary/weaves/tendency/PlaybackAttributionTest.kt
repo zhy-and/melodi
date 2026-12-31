@@ -13,7 +13,7 @@ class PlaybackAttributionTest {
         assertEquals("other", PlaybackAttribution.source(""))
     }
 
-    @Test fun eachConversionSignalCanSelectOnlinePlayback() {
+    @Test fun eachConversionSignalCanSelectPlaybacks() {
         assertTrue(PlaybackAttribution.matches("Non-organic", null, null))
         assertTrue(PlaybackAttribution.matches(null, "Facebook Ads", null))
         assertTrue(PlaybackAttribution.matches(null, "GoogleAdWords_int", null))

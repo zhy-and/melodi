@@ -12,7 +12,7 @@ B 面的 15 个 Activity 均已注册，启动模式与参考版本一致。搜�
 
 两边使用各自应用内的 MMKV 布尔值 `is_non_organic`，默认值为 false。启动时的实际顺序如下。
 
-- Melodi 主进程在 [GlobalMusApp.kt](../app/src/main/java/com/extraordinary/weaves/tendency/application/GlobalMusApp.kt#L188) 读取缓存来源，缺失时传入空串。[PlaybackSide.kt](../app/src/main/java/com/extraordinary/weaves/tendency/PlaybackSide.kt#L21) 在判空前就执行 `selectOnline()`，随后才初始化 AF。[AppStart.kt](../app/src/main/java/com/extraordinary/weaves/tendency/AppStart.kt#L193) 按标记选首页。
+- Melodi 主进程在 [GlobalMusApp.kt](../app/src/main/java/com/extraordinary/weaves/tendency/application/GlobalMusApp.kt#L188) 读取缓存来源，缺失时传入空串。[PlaybackSide.kt](../app/src/main/java/com/extraordinary/weaves/tendency/PlaybackSide.kt#L21) 在判空前就执行 `selectPlaybacks()`，随后才初始化 AF。[AppStart.kt](../app/src/main/java/com/extraordinary/weaves/tendency/AppStart.kt#L193) 按标记选首页。
 - Minty 在 `application/App.kt:329 → 146–155 → 162` 的初始化路径直接写入 true，然后启动 AF。`view/AppStart.kt:100` 读取此值。第 148 行的类似代码已注释，第 162 行仍有效。
 - 两边均未发现普通归因、失败或超时把该值写回 false 的路径。**即使以后移除强制写入，已有 true 的安装仍会进 B**。验证自然量应区分全新安装与保留旧数据的升级安装。无法只凭该布尔值区分曾经强制进入与真实渠道命中。
 
@@ -55,7 +55,7 @@ B 面的 15 个 Activity 均已注册，启动模式与参考版本一致。搜�
 | 开屏与系统入口 | 启动页有专属主题及动画，正常倒计时读取 `lauch_time`，默认 15 秒。声明音乐应用类别、音乐播放器和 VIEW 等入口 | 沿用 Melodi 启动页，常规倒计时 10 秒，清单启动页只声明 MAIN 和 LAUNCHER。部分系统音乐入口匹配范围不同。两边广告回调都可能提前结束计时。见 `AppStart.kt:186` 和两边的 `AndroidManifest.xml`。 |
 | 归因晚到 | 本地首页恢复时检测到 B 资格，会显示加载层，约 2 秒后跳转 | `HomeActivity.kt:653` 在创建或恢复时直接转入 B。若用户一直停留在已显示的 A 首页，单独收到归因回调不会立即跳转。两边在这个场景都依赖后续生命周期事件。Melodi 还会读取升级前保存的安装来源。 |
 | 切后台后返回 | `application/App.kt:282` 的后台回调在次数和时间限制内延迟约 300 毫秒关闭页面 | 已按 Minty 调整 A、B 两面，在 `GlobalMusApp.onBackground` 中按 `BackgroundClosePolicy` 安排关页。300 毫秒内返回前台仍可能关掉刚恢复的页面，已在真机复现。 |
-| 通知栏搜索和收藏 | 直接启动目标页 | `online/runtime/OnlineToolbar.kt:56` 经 singleTask 首页，等播放器连接完成再打开目标页。冷启动可以先有播放器，热启动可能清掉首页上方的详情页，返回路径会变。建议保留冷启动保障，单测热启动返回栈。 |
+| 通知栏搜索和收藏 | 直接启动目标页 | `playbacks/runtime/PlaybacksToolbar.kt:56` 经 singleTask 首页，等播放器连接完成再打开目标页。冷启动可以先有播放器，热启动可能清掉首页上方的详情页，返回路径会变。建议保留冷启动保障，单测热启动返回栈。 |
 | 首页绑定服务 | 首页每次开始时绑定，停止时解绑 | 后续已按 [InterTune 的连接周期](playback.md#b-面播放服务) 调整。首页开始时创建 MediaBrowser，停止时释放，重新建立播放连接前清理旧监听和订阅。 |
 | 首页返回 | 检查四组返回广告位限额，返回时使用缓存横幅会跳过下一次补载 | 已改为检查四组返回位置，返回时取出的首页缓存横幅不自动补载。新 ID 下发前第二至第四组共享限额。广告位映射见 [播放接入说明](playback.md)。 |
 
@@ -70,7 +70,7 @@ B 面的 15 个 Activity 均已注册，启动模式与参考版本一致。搜�
 
 以下是源码检查发现的风险，尚未在本次检查中复现故障。
 
-1. **切面期间的旧播放状态**。A 面的 `notification/localpush/PlaybackBridgeReceiver.kt:10` 无条件写入桌面组件和播放推送状态，B 面的 `online/service/MusicService.kt:592` 也写入同一状态。若断开 A 后仍有在途广播，可能短暂覆盖 B。应按当前实际播放服务归属验证，避免只依赖可能提前变化的归因标志。
+1. **切面期间的旧播放状态**。A 面的 `notification/localpush/PlaybackBridgeReceiver.kt:10` 无条件写入桌面组件和播放推送状态，B 面的 `playbacks/service/MusicService.kt:592` 也写入同一状态。若断开 A 后仍有在途广播，可能短暂覆盖 B。应按当前实际播放服务归属验证，避免只依赖可能提前变化的归因标志。
 2. **进程回收后直接恢复子页面**。B 面播放器和详情页依赖首页静态连接。系统直接恢复子页面时，首页未必已创建。`SecPlayer.kt:455` 在连接为空时直接跳过订阅。此依赖在两边都存在。
 3. **反复打开播放器**。初查时两边都创建独立协程作用域并注册匿名监听。Melodi 后续改为随播放页生命周期收集收藏状态，销毁时移除播放器监听。
 4. **首页反复断网重试**。两边的 `HomeViewModel.kt:126` 将错误状态设为 true，却没有在下一次加载时重置。连续失败可能不会再次触发界面更新。首页还在 `homePage.collect` 内长期收集 `explorePage`，第一次成功后可能无法继续接收新的首页内容。见 `MelodiSecMainPage.kt:337、362、383、500`。

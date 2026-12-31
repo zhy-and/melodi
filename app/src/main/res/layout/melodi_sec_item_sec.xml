@@ -32,7 +32,7 @@
             android:src="@mipmap/home_more"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:contentDescription="@string/online_show_all"/>
+            android:contentDescription="@string/playbacks_show_all"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.recyclerview.widget.RecyclerView

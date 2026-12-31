@@ -16,8 +16,8 @@ object NotificationToolbarHelper {
     const val EXTRA_ACTION = "extra_toolbar_action"
 
     fun build(context: Context): NotificationCompat.Builder {
-        if (com.extraordinary.weaves.tendency.PlaybackSide.isOnline) {
-            return com.extraordinary.weaves.tendency.online.runtime.OnlineToolbar.build(context)
+        if (com.extraordinary.weaves.tendency.PlaybackSide.isPlaybacks) {
+            return com.extraordinary.weaves.tendency.playbacks.runtime.PlaybacksToolbar.build(context)
         }
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notif_toolbar_note)

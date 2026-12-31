@@ -1,0 +1,10 @@
+<resources>
+    <color name="new_color">#050D10</color>
+    <color name="dd_red">#FFF34A35</color>
+    <color name="playbacks_accent">#26CC6A</color>
+    <color name="playbacks_secondary">#B2C2C8</color>
+    <color name="playbacks_surface">#17262B</color>
+    <color name="playbacks_ink">#09171A</color>
+    <color name="playbacks_line">#38FFFFFF</color>
+    <color name="playbacks_ink_secondary">#465659</color>
+</resources>

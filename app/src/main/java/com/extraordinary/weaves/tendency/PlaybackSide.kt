@@ -3,29 +3,29 @@ package com.extraordinary.weaves.tendency
 import android.content.Context
 import android.content.Intent
 import com.appsflyer.AppsFlyerConversionListener
-import com.extraordinary.weaves.tendency.online.second.view.MelodiSecMainPage
+import com.extraordinary.weaves.tendency.playbacks.second.view.MelodiSecMainPage
 import com.extraordinary.weaves.tendency.runtime.NotificationToolbarService
 import com.extraordinary.weaves.tendency.widget.MusicPlayerAppWidgetProvider
 import com.tencent.mmkv.MMKV
 
 /** Playback attribution is independent of the push/remote-config cohort. */
 internal object PlaybackSide : AppsFlyerConversionListener {
-    private const val ONLINE = "is_non_organic"
+    private const val PLAYBACKS = "is_non_organic"
 
-    val isOnline: Boolean
-        get() = MMKV.defaultMMKV().getBoolean(ONLINE, false)
+    val isPlaybacks: Boolean
+        get() = MMKV.defaultMMKV().getBoolean(PLAYBACKS, false)
 
     fun home(context: Context): Intent =
-        Intent(context, if (isOnline) MelodiSecMainPage::class.java else HomeActivity::class.java)
+        Intent(context, if (isPlaybacks) MelodiSecMainPage::class.java else HomeActivity::class.java)
 
     fun recordReferrer(referrer: String) {
 //        //todo 记得删掉 临时去b面
-//        selectOnline()
+        selectPlaybacks()
 //        //todo
         if (referrer.isEmpty()) return
         val source = PlaybackAttribution.source(referrer)
         MMKV.defaultMMKV().putString("google_refer_source", source)
-        if (source != "other") selectOnline()
+        if (source != "other") selectPlaybacks()
     }
 
     override fun onConversionDataSuccess(data: Map<String, Any>) {
@@ -37,13 +37,13 @@ internal object PlaybackSide : AppsFlyerConversionListener {
             putString("af_media_source", source)
             putString("af_campaign", campaign)
         }
-        if (PlaybackAttribution.matches(status, source, campaign)) selectOnline()
+        if (PlaybackAttribution.matches(status, source, campaign)) selectPlaybacks()
     }
 
     @Synchronized
-    private fun selectOnline() {
-        if (isOnline) return
-        MMKV.defaultMMKV().putBoolean(ONLINE, true)
+    private fun selectPlaybacks() {
+        if (isPlaybacks) return
+        MMKV.defaultMMKV().putBoolean(PLAYBACKS, true)
         // Refresh outstanding shortcuts that were created before attribution arrived.
         com.extraordinary.weaves.tendency.application.GlobalMusApp.instance?.let {
             MusicPlayerAppWidgetProvider.refreshAll(it)

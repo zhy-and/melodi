@@ -65,7 +65,7 @@ app:layout_constraintTop_toTopOf="parent"
             android:layout_height="wrap_content"
             android:lineSpacingExtra="10dp"
             android:text="Discover the ultimate music experience with our player! Enjoy the newest hits and timeless classics in one place. With a vast, constantly updated library, you’ll find all your favorite songs and artists. High-quality streaming, personalized playlists, and seamless playback let you immerse in music anytime, anywhere. Start exploring—your perfect soundtrack awaits!"
-            android:textColor="@color/online_secondary"
+            android:textColor="@color/playbacks_secondary"
             android:textSize="14sp"
             />
 

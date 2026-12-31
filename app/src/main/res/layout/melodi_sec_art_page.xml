@@ -35,7 +35,7 @@
 
             <ImageView
                 android:layout_gravity="bottom"
-                android:background="@drawable/online_fade"
+                android:background="@drawable/playbacks_fade"
                 android:scaleType="fitXY"
                 android:id="@+id/shadow"
                 android:layout_width="match_parent"
@@ -87,7 +87,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:layout_constraintDimensionRatio="H,1:1"
-                    android:contentDescription="@string/online_play"/>
+                    android:contentDescription="@string/playbacks_play"/>
                 <TextView
                     android:layout_marginStart="18dp"
                     android:textColor="#ffffff"

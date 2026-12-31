@@ -48,7 +48,7 @@
         app:layout_constraintStart_toStartOf="@id/thumbnail"
 
         android:id="@+id/artist"
-        android:textColor="@color/online_secondary"
+        android:textColor="@color/playbacks_secondary"
         android:layout_height="wrap_content"
         android:textSize="14sp"
         android:layout_marginTop="4dp" />

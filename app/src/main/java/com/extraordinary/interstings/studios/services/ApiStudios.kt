@@ -115,7 +115,7 @@ class ApiStudios {
                                         yvbgjmfbteobho.xgyvsjeazyn.vscruffsqgprwa.nyjxynieiu[0].efkqmycr != null &&
                                         yvbgjmfbteobho.xgyvsjeazyn.vscruffsqgprwa.nyjxynieiu[0].efkqmycr.szvrcilxij == 200) {
                                         if (yvbgjmfbteobho.xgyvsjeazyn.vscruffsqgprwa.nyjxynieiu[0].efkqmycr.uiiugudcealz.isNullOrEmpty()) {
-                                            if (PlaybackSide.isOnline) cleanBasicInfo()
+                                            if (PlaybackSide.isPlaybacks) cleanBasicInfo()
                                             if (!flag){
                                                 musToMain(view)
                                             }
@@ -294,7 +294,7 @@ class ApiStudios {
         fun pageBEventsUpload() {
             val prefs = MMKV.defaultMMKV()
             if (!prefs.getBoolean("firebase_event_b", false)) {
-                com.extraordinary.weaves.tendency.online.extensions.firebaseLog("app_minty")
+                com.extraordinary.weaves.tendency.playbacks.extensions.firebaseLog("app_minty")
                 prefs.putBoolean("firebase_event_b", true)
             }
             if (prefs.getBoolean("page_event_b", false) || !pageBInFlight.compareAndSet(false, true)) return
@@ -532,7 +532,7 @@ class ApiStudios {
         }
 
         private fun cleanBasicInfo() {
-            MainHomeStudy.homeStudy.clearOnlineConfig()
+            MainHomeStudy.homeStudy.clearPlaybacksConfig()
             MMKV.mmkvWithID("mmkv_music_app").clear()
             MMKV.defaultMMKV()
                 .putString(MUSIC_CONSTANT_APP_AD_DATA, "")

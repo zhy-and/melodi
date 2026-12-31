@@ -39,7 +39,7 @@
 
     <View
         android:layout_marginTop="15dp"
-        android:background="@color/online_line"
+        android:background="@color/playbacks_line"
         app:layout_constraintTop_toBottomOf="@+id/thumbnail"
         android:layout_width="match_parent"
         android:layout_height="1dp"

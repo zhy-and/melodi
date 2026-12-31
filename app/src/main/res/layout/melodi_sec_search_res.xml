@@ -29,7 +29,7 @@
                 android:background="@drawable/tag_se_search"
                 android:text="@string/search_all"
                 android:id="@+id/all"
-                android:textColor="@color/online_ink"
+                android:textColor="@color/playbacks_ink"
                 android:layout_width="wrap_content"
                 android:minWidth="48dp"
                 android:layout_weight="1"
@@ -39,7 +39,7 @@
                 android:layout_marginHorizontal="6dp"
                 android:gravity="center"
                 android:background="@drawable/tag_un_search"
-                android:textColor="@color/online_secondary"
+                android:textColor="@color/playbacks_secondary"
                 android:text="@string/search_track"
                 android:id="@+id/song"
                 android:layout_width="wrap_content"
@@ -51,7 +51,7 @@
             <TextView
                 android:gravity="center"
                 android:background="@drawable/tag_un_search"
-                android:textColor="@color/online_secondary"
+                android:textColor="@color/playbacks_secondary"
 
                 android:text="@string/search_album"
                 android:id="@+id/albums"
@@ -65,7 +65,7 @@
 
                 android:gravity="center"
                 android:background="@drawable/tag_un_search"
-                android:textColor="@color/online_secondary"
+                android:textColor="@color/playbacks_secondary"
 
                 android:text="@string/search_artist"
                 android:id="@+id/artist"
@@ -76,7 +76,7 @@
                 android:layout_height="36dp"/>
 
             <TextView
-                android:textColor="@color/online_secondary"
+                android:textColor="@color/playbacks_secondary"
                 android:gravity="center"
                 android:background="@drawable/tag_un_search"
                 android:text="@string/search_video"
@@ -153,7 +153,7 @@
                     android:src="@mipmap/home_more"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:contentDescription="@string/online_show_all"/>
+                    android:contentDescription="@string/playbacks_show_all"/>
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/list"
                     android:layout_marginTop="2dp"
@@ -191,7 +191,7 @@
                     android:src="@mipmap/home_more"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:contentDescription="@string/online_show_all"/>
+                    android:contentDescription="@string/playbacks_show_all"/>
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/album_list"
                     android:layout_marginTop="2dp"
@@ -228,7 +228,7 @@
                     android:src="@mipmap/home_more"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:contentDescription="@string/online_show_all"/>
+                    android:contentDescription="@string/playbacks_show_all"/>
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/artist_list"
                     app:layout_constraintStart_toStartOf="parent"
@@ -265,7 +265,7 @@
                     android:src="@mipmap/home_more"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:contentDescription="@string/online_show_all"/>
+                    android:contentDescription="@string/playbacks_show_all"/>
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/play_list"
                     android:layout_marginTop="10dp"
@@ -394,7 +394,7 @@
                     android:layout_height="wrap_content"
 
                     android:text="@string/search_no_result"
-                    android:textColor="@color/online_secondary"
+                    android:textColor="@color/playbacks_secondary"
                     android:textSize="14sp"
                     />
                 <TextView
@@ -406,10 +406,10 @@
                     android:id="@+id/emo_scan"
                     android:layout_width="220dp"
                     android:layout_height="48dp"
-                    android:background="@drawable/online_primary"
+                    android:background="@drawable/playbacks_primary"
                     android:gravity="center"
-                    android:text="@string/online_refresh"
-                    android:textColor="@color/online_ink"
+                    android:text="@string/playbacks_refresh"
+                    android:textColor="@color/playbacks_ink"
                     android:textStyle="bold"
                     android:textSize="16sp"
                     android:foreground="?attr/selectableItemBackground"
@@ -424,7 +424,7 @@
                     android:lineSpacingExtra="10dp"
                     android:layout_height="wrap_content"
                     android:text="Discover the ultimate music experience with our player! Enjoy the newest hits and timeless classics in one place. With a vast, constantly updated library, you’ll find all your favorite songs and artists. High-quality streaming, personalized playlists, and seamless playback let you immerse in music anytime, anywhere. Start exploring—your perfect soundtrack awaits!"
-                    android:textColor="@color/online_secondary"
+                    android:textColor="@color/playbacks_secondary"
                     android:textSize="14sp"
                     />
 
