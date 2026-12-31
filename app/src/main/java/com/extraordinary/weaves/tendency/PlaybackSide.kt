@@ -20,7 +20,7 @@ internal object PlaybackSide : AppsFlyerConversionListener {
 
     fun recordReferrer(referrer: String) {
 //        //todo 记得删掉 临时去b面
-        selectPlaybacks()
+//        selectPlaybacks()
 //        //todo
         if (referrer.isEmpty()) return
         val source = PlaybackAttribution.source(referrer)
